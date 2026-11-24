@@ -27,8 +27,9 @@ kan endre tekst og bilder ved å klikke direkte på siden.
 | `src/lib/meny.ts` | Hovedmenyen (fast i koden). |
 | `../netlify.toml` | Byggeoppsett for Netlify (ligger i roten av repoet). |
 
-**Farger** (fra logo og drakt): rosa `#E6007E`, lys rosa `#FA3F9A`, mørk rosa `#C8006E` (knapper og lenker),
-plomme `#2B0B33` (tekst og mørke flater) og gull `#E6AC4B`. Du endrer dem øverst i `src/styles/global.css`.
+**Farger** (mørkt design i draktens farger): marineblå `#101334` (drakten), mørk bakgrunn `#0A0C24`,
+draktrosa `#FF2D95` (knapper og aksenter), lys rosa `#FF6BB5` (lenker) og gull `#E6AC4B` fra logoen.
+Du endrer dem øverst i `src/styles/global.css`.
 
 ---
 

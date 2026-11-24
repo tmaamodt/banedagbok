@@ -159,14 +159,15 @@ const id = (navn: string) =>
 		display: inline-block;
 		padding: 0.5rem 1rem;
 		border-radius: 999px;
-		background: var(--plomme);
-		color: #fff;
+		background: var(--rosa-blek);
+		color: var(--tekst);
+		border: 1px solid var(--rosa);
 		text-decoration: none;
 		font-weight: 600;
 		font-size: 0.95rem;
 	}
 	.hopp a:hover {
-		background: var(--plomme-2);
+		background: var(--rosa-mork);
 		text-decoration: underline;
 	}
 
@@ -186,8 +187,8 @@ const id = (navn: string) =>
 		scroll-margin-top: 6rem;
 	}
 	.lag__hode {
-		background: var(--plomme);
-		color: #fff;
+		background: var(--marine);
+		color: var(--tekst);
 		padding: 1.25rem 1.5rem;
 		border-bottom: 5px solid var(--rosa);
 	}
@@ -230,7 +231,7 @@ const id = (navn: string) =>
 		margin: 0.1rem 0 0;
 	}
 	.lag__fakta :global(svg) {
-		color: var(--rosa-mork);
+		color: var(--rosa-lys);
 	}
 
 	table {
@@ -248,7 +249,7 @@ const id = (navn: string) =>
 		caption-side: top;
 	}
 	caption :global(svg) {
-		color: var(--rosa-mork);
+		color: var(--rosa-lys);
 		display: inline-block;
 		vertical-align: -0.1em;
 		margin-right: 0.2rem;
@@ -260,7 +261,7 @@ const id = (navn: string) =>
 		letter-spacing: 0.05em;
 		color: var(--tekst-dempet);
 		padding: 0 0.75rem 0.5rem 0;
-		border-bottom: 2px solid var(--plomme);
+		border-bottom: 2px solid var(--rosa);
 	}
 	tbody th,
 	tbody td {
@@ -276,7 +277,7 @@ const id = (navn: string) =>
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 		font-weight: 600;
-		color: var(--rosa-mork);
+		color: var(--rosa-lys);
 	}
 	.lag__ingen {
 		color: var(--tekst-dempet);

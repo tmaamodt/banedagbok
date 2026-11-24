@@ -8,19 +8,22 @@
 @import '@fontsource/barlow-condensed/800.css';
 
 :root {
-	--rosa: #e6007e; /* draktrosa – flater og store elementer */
-	--rosa-mork: #c8006e; /* knapper og lenker (5,7:1 mot hvit) */
-	--rosa-lys: #fa3f9a; /* logobakgrunn (plommetekst 5,2:1) */
-	--rosa-blek: #ffe3f1;
-	--plomme: #2b0b33; /* tekst og mørke flater (17,5:1 mot hvit) */
-	--plomme-2: #43174d;
-	--gull: #e6ac4b; /* aksent på mørk bakgrunn (8,6:1) */
-	--bakgrunn: #fff8fb;
-	--flate: #ffffff;
-	--tekst: var(--plomme);
-	--tekst-dempet: #5b4560;
-	--kant: #f1d3e3;
-	--fokus: #1a64ff;
+	/* Mørkt design i draktens farger: marineblå med rosa detaljer. */
+	--bakgrunn: #0a0c24; /* sidebakgrunn, dypere enn drakten */
+	--marine: #101334; /* draktblå – topper, bunn og mørke flater */
+	--plomme: var(--marine); /* eldre navn, brukes av noen komponenter */
+	--plomme-2: #1a1f4d;
+	--flate: #1c2152; /* kort */
+	--kant: #2e3470;
+	--rosa: #ff2d95; /* draktrosa – knapper og aksenter (marinetekst 5,2:1) */
+	--rosa-lys: #ff6bb5; /* lenker og rosa tekst på mørk bunn (6,2:1 mot kort) */
+	--rosa-mork: #d6006f; /* flater med hvit tekst/ikon (5,1:1) */
+	--rosa-blek: #2a1a4f; /* rosatonet mørk flate */
+	--gull: #e6ac4b; /* fra logoen, små aksenter */
+	--tekst: #f5f4fb; /* 18:1 mot bakgrunn */
+	--tekst-dempet: #b8bce0; /* 8,7:1 mot kort */
+	--paa-rosa: var(--marine);
+	--fokus: #ffd166;
 
 	--font-tekst: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-tittel: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
@@ -29,8 +32,9 @@
 	--smal: 44rem;
 	--radius: 1.25rem;
 	--radius-liten: 0.75rem;
-	--skygge: 0 1px 2px rgb(43 11 51 / 0.06), 0 8px 24px -8px rgb(43 11 51 / 0.18);
+	--skygge: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
 	--mellomrom: clamp(3rem, 8vw, 6rem);
+	color-scheme: dark;
 }
 
 *,
@@ -95,7 +99,7 @@ p {
 }
 
 a {
-	color: var(--rosa-mork);
+	color: var(--rosa-lys);
 	text-underline-offset: 0.18em;
 	text-decoration-thickness: 0.08em;
 }
@@ -127,8 +131,8 @@ a:hover {
 	left: 1rem;
 	top: -4rem;
 	z-index: 100;
-	background: var(--plomme);
-	color: #fff;
+	background: var(--rosa);
+	color: var(--paa-rosa);
 	padding: 0.75rem 1rem;
 	border-radius: var(--radius-liten);
 	font-weight: 600;
@@ -157,7 +161,7 @@ a:hover {
 	padding-block: var(--mellomrom);
 }
 .seksjon--tonet {
-	background: var(--rosa-blek);
+	background: var(--marine);
 }
 .seksjon--mork {
 	background: var(--plomme);
@@ -214,31 +218,24 @@ a:hover {
 	transform: translateY(-2px);
 }
 .knapp--primar {
-	background: var(--rosa-mork);
-	color: #fff;
-	box-shadow: 0 6px 18px -6px rgb(200 0 110 / 0.6);
+	background: var(--rosa);
+	color: var(--paa-rosa);
+	box-shadow: 0 8px 24px -8px rgb(255 45 149 / 0.7);
 }
 .knapp--primar:hover {
-	background: #a8005c;
-}
-.knapp--mork {
-	background: var(--plomme);
-	color: #fff;
-}
-.knapp--mork:hover {
-	background: var(--plomme-2);
+	background: #ff5aab;
 }
 .knapp--omriss {
 	background: transparent;
-	color: var(--plomme);
+	color: var(--tekst);
 	border-color: currentColor;
 }
 .knapp--omriss:hover {
-	background: rgb(255 255 255 / 0.35);
+	background: rgb(255 255 255 / 0.08);
 }
 .knapp--gull {
 	background: var(--gull);
-	color: var(--plomme);
+	color: var(--marine);
 }
 .knapp--gull:hover {
 	background: #f0bd64;
@@ -280,8 +277,9 @@ a:hover {
 .sidetopp {
 	position: relative;
 	overflow: hidden;
-	background: var(--rosa-lys);
-	color: var(--plomme);
+	background: var(--marine);
+	color: var(--tekst);
+	border-bottom: 6px solid var(--rosa); /* som kragen på drakten */
 	padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(3rem, 8vw, 5rem);
 }
 .sidetopp::before {
@@ -292,7 +290,7 @@ a:hover {
 	background: repeating-linear-gradient(
 		-55deg,
 		transparent 0 3.2rem,
-		rgb(255 255 255 / 0.09) 3.2rem 3.7rem
+		rgb(255 45 149 / 0.07) 3.2rem 3.7rem
 	);
 	pointer-events: none;
 }
@@ -315,8 +313,8 @@ a:hover {
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
 	font-size: 1rem;
-	background: var(--plomme);
-	color: var(--gull);
+	background: var(--rosa);
+	color: var(--paa-rosa);
 	padding: 0.3rem 0.8rem;
 	border-radius: 999px;
 	margin-bottom: 1rem;
@@ -383,7 +381,7 @@ a:hover {
 	margin-bottom: 0.35em;
 }
 .prosa li::marker {
-	color: var(--rosa-mork);
+	color: var(--rosa);
 }
 .prosa blockquote {
 	margin: 1.5em 0;

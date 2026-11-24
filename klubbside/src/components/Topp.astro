@@ -95,7 +95,7 @@ const [forste, ...resten] = klubbnavn.split(' ');
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		background: rgb(255 255 255 / 0.94);
+		background: rgb(10 12 36 / 0.92);
 		backdrop-filter: saturate(1.4) blur(12px);
 		border-bottom: 1px solid var(--kant);
 	}
@@ -112,7 +112,7 @@ const [forste, ...resten] = klubbnavn.split(' ');
 		align-items: center;
 		gap: 0.65rem;
 		text-decoration: none;
-		color: var(--plomme);
+		color: var(--tekst);
 		padding-block: 0.5rem;
 	}
 	.topp__logo {
@@ -131,7 +131,7 @@ const [forste, ...resten] = klubbnavn.split(' ');
 		letter-spacing: 0.02em;
 	}
 	.topp__navn span:last-child {
-		color: var(--rosa-mork);
+		color: var(--rosa-lys);
 		font-size: 1.35rem;
 	}
 
@@ -142,9 +142,9 @@ const [forste, ...resten] = klubbnavn.split(' ');
 		min-height: 2.75rem;
 		padding: 0.5rem 0.9rem;
 		border-radius: 999px;
-		border: 2px solid var(--plomme);
+		border: 2px solid var(--tekst);
 		background: transparent;
-		color: var(--plomme);
+		color: var(--tekst);
 		font: 700 1.1rem/1 var(--font-tittel);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
@@ -198,7 +198,7 @@ const [forste, ...resten] = klubbnavn.split(' ');
 		padding: 0.8rem 1rem;
 		border-radius: var(--radius-liten);
 		text-decoration: none;
-		color: var(--plomme);
+		color: var(--tekst);
 		font-weight: 600;
 		font-size: 1.1rem;
 	}
@@ -207,11 +207,11 @@ const [forste, ...resten] = klubbnavn.split(' ');
 	}
 	.topp__meny a[aria-current='page'] {
 		background: var(--rosa-blek);
-		box-shadow: inset 4px 0 0 var(--rosa-mork);
+		box-shadow: inset 4px 0 0 var(--rosa);
 	}
 	.topp__meny a.topp__cta {
-		background: var(--rosa-mork);
-		color: #fff;
+		background: var(--rosa);
+		color: var(--paa-rosa);
 		text-align: center;
 		margin-top: 0.5rem;
 	}
@@ -240,7 +240,7 @@ const [forste, ...resten] = klubbnavn.split(' ');
 		}
 		.topp__meny a[aria-current='page'] {
 			background: transparent;
-			box-shadow: inset 0 -3px 0 var(--rosa-mork);
+			box-shadow: inset 0 -3px 0 var(--rosa);
 			border-radius: 0;
 		}
 		.topp__meny a.topp__cta {
@@ -249,7 +249,7 @@ const [forste, ...resten] = klubbnavn.split(' ');
 			padding-inline: 1.2rem;
 		}
 		.topp__meny a.topp__cta[aria-current='page'] {
-			background: var(--plomme);
+			background: var(--rosa-lys);
 			box-shadow: none;
 			border-radius: 999px;
 		}

@@ -39,7 +39,7 @@ const siste = nyheter.slice(0, 3);
 						)}
 						<div class="knapper">
 							{hero?.knappTekst && (
-								<a href="/bli-med" class="knapp knapp--mork" data-tina-field={tinaField(hero, 'knappTekst')}>
+								<a href="/bli-med" class="knapp knapp--primar" data-tina-field={tinaField(hero, 'knappTekst')}>
 									{hero.knappTekst}
 								</a>
 							)}
@@ -142,26 +142,26 @@ const siste = nyheter.slice(0, 3);
 	.hero {
 		position: relative;
 		overflow: hidden;
-		background: var(--rosa-lys);
-		color: var(--plomme);
+		background: var(--marine);
+		color: var(--tekst);
 		padding-block: clamp(2.5rem, 7vw, 5rem);
 	}
 	.hero::before {
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: repeating-linear-gradient(-55deg, transparent 0 3.2rem, rgb(255 255 255 / 0.09) 3.2rem 3.7rem);
+		background: repeating-linear-gradient(-55deg, transparent 0 3.2rem, rgb(255 45 149 / 0.07) 3.2rem 3.7rem);
 		pointer-events: none;
 	}
 	.hero::after {
-		/* svart stripe nederst, som ermene på drakten */
+		/* rosa kant nederst, som kragen og ermekantene på drakten */
 		content: '';
 		position: absolute;
 		left: 0;
 		right: 0;
 		bottom: 0;
-		height: 0.6rem;
-		background: var(--plomme);
+		height: 0.5rem;
+		background: var(--rosa);
 	}
 	.hero__rutenett {
 		position: relative;
@@ -185,7 +185,7 @@ const siste = nyheter.slice(0, 3);
 	}
 	.hero__bilde :global(.bilde-ramme) {
 		border: 6px solid #fff;
-		box-shadow: 0 24px 48px -20px rgb(43 11 51 / 0.55);
+		box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.7), 0 0 0 4px var(--rosa);
 		background: #fff;
 	}
 
@@ -233,8 +233,9 @@ const siste = nyheter.slice(0, 3);
 	.oppfordring {
 		position: relative;
 		overflow: hidden;
-		background: var(--plomme);
-		color: #fff;
+		background: var(--rosa-blek);
+		color: var(--tekst);
+		border: 2px solid var(--rosa);
 		border-radius: calc(var(--radius) * 1.5);
 		padding: clamp(2rem, 6vw, 4rem);
 		text-align: center;

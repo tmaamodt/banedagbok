@@ -42,7 +42,7 @@ const Tittel = overskriftNiva;
 	}
 	.nyhetkort:hover {
 		transform: translateY(-3px);
-		box-shadow: 0 14px 30px -12px rgb(43 11 51 / 0.35);
+		box-shadow: 0 16px 36px -14px rgb(0 0 0 / 0.75);
 	}
 	.nyhetkort :global(.nyhetkort__bilde) {
 		border-radius: 0;
@@ -51,8 +51,8 @@ const Tittel = overskriftNiva;
 	.nyhetkort__bilde--tom {
 		aspect-ratio: 16 / 10;
 		background:
-			repeating-linear-gradient(-55deg, transparent 0 1.6rem, rgb(255 255 255 / 0.15) 1.6rem 1.9rem),
-			linear-gradient(135deg, var(--rosa-lys), var(--rosa));
+			repeating-linear-gradient(-55deg, transparent 0 1.6rem, rgb(255 45 149 / 0.25) 1.6rem 1.9rem),
+			linear-gradient(135deg, var(--marine), var(--rosa-blek));
 	}
 	.nyhetkort__tekst {
 		padding: 1.25rem 1.4rem 1.5rem;
@@ -68,7 +68,7 @@ const Tittel = overskriftNiva;
 		margin-bottom: 0.5rem;
 	}
 	.nyhetkort__tittel a {
-		color: var(--plomme);
+		color: var(--tekst);
 		text-decoration: none;
 	}
 	/* Hele kortet er klikkbart, men lenken er bare tittelen (bedre for skjermleser) */
