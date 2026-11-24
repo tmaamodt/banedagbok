@@ -1,0 +1,257 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Innstillinger } from '../lib/data';
+import { erAktiv, meny } from '../lib/meny';
+
+interface Props {
+	innstillinger?: Innstillinger | null;
+	sti: string;
+}
+
+const { innstillinger, sti } = Astro.props;
+const klubbnavn = innstillinger?.klubbnavn ?? 'Aurskog-Høland Jentefotball';
+// «Aurskog-Høland Jentefotball» → to linjer i logoteksten
+const [forste, ...resten] = klubbnavn.split(' ');
+---
+
+<header class="topp">
+	<div class="beholder topp__rad">
+		<a href="/" class="topp__merke" aria-label={`${klubbnavn} – til forsiden`}>
+			{
+				innstillinger?.logo && (
+					<img
+						src={innstillinger.logo}
+						alt=""
+						width="56"
+						height="56"
+						class="topp__logo"
+						data-tina-field={tinaField(innstillinger, 'logo')}
+					/>
+				)
+			}
+			<span class="topp__navn" data-tina-field={innstillinger ? tinaField(innstillinger, 'klubbnavn') : undefined}>
+				<span>{forste}</span>
+				<span>{resten.join(' ')}</span>
+			</span>
+		</a>
+
+		<button
+			type="button"
+			class="topp__menyknapp"
+			aria-expanded="false"
+			aria-controls="hovedmeny"
+			data-menyknapp
+		>
+			<span class="topp__burger" aria-hidden="true"><span></span></span>
+			<span class="topp__menytekst">Meny</span>
+		</button>
+
+		<nav id="hovedmeny" class="topp__meny" aria-label="Hovedmeny">
+			<ul>
+				{
+					meny.map((punkt) => (
+						<li>
+							<a
+								href={punkt.lenke}
+								aria-current={erAktiv(punkt.lenke, sti) ? 'page' : undefined}
+								class:list={[{ 'topp__cta': punkt.lenke === '/bli-med' }]}
+							>
+								{punkt.tittel}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<script is:inline>
+	document.documentElement.classList.add('js');
+	if (!window.__menyKoblet) {
+		window.__menyKoblet = true;
+		const settApen = (apen) => {
+			const knapp = document.querySelector('[data-menyknapp]');
+			if (!knapp) return;
+			knapp.setAttribute('aria-expanded', apen ? 'true' : 'false');
+			document.documentElement.classList.toggle('meny-apen', apen);
+		};
+		document.addEventListener('click', (e) => {
+			const knapp = e.target.closest('[data-menyknapp]');
+			if (knapp) settApen(knapp.getAttribute('aria-expanded') !== 'true');
+		});
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && document.documentElement.classList.contains('meny-apen')) {
+				settApen(false);
+				document.querySelector('[data-menyknapp]')?.focus();
+			}
+		});
+		matchMedia('(min-width: 64rem)').addEventListener('change', () => settApen(false));
+	}
+</script>
+
+<style>
+	.topp {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: rgb(255 255 255 / 0.94);
+		backdrop-filter: saturate(1.4) blur(12px);
+		border-bottom: 1px solid var(--kant);
+	}
+	.topp__rad {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 4.5rem;
+		flex-wrap: wrap;
+	}
+	.topp__merke {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		text-decoration: none;
+		color: var(--plomme);
+		padding-block: 0.5rem;
+	}
+	.topp__logo {
+		width: 3.25rem;
+		height: 3.25rem;
+		border-radius: 0.8rem;
+	}
+	.topp__navn {
+		display: flex;
+		flex-direction: column;
+		font-family: var(--font-tittel);
+		font-weight: 800;
+		text-transform: uppercase;
+		line-height: 0.95;
+		font-size: 1.05rem;
+		letter-spacing: 0.02em;
+	}
+	.topp__navn span:last-child {
+		color: var(--rosa-mork);
+		font-size: 1.35rem;
+	}
+
+	.topp__menyknapp {
+		display: none;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		padding: 0.5rem 0.9rem;
+		border-radius: 999px;
+		border: 2px solid var(--plomme);
+		background: transparent;
+		color: var(--plomme);
+		font: 700 1.1rem/1 var(--font-tittel);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		cursor: pointer;
+	}
+	:global(.js) .topp__menyknapp {
+		display: inline-flex;
+	}
+	.topp__burger {
+		position: relative;
+		width: 1.1rem;
+		height: 0.8rem;
+	}
+	.topp__burger::before,
+	.topp__burger::after,
+	.topp__burger span {
+		content: '';
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 2px;
+		background: currentColor;
+		border-radius: 2px;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+	.topp__burger::before { top: 0; }
+	.topp__burger span { top: calc(50% - 1px); }
+	.topp__burger::after { bottom: 0; }
+	[aria-expanded='true'] .topp__burger::before { transform: translateY(0.35rem) rotate(45deg); }
+	[aria-expanded='true'] .topp__burger span { opacity: 0; }
+	[aria-expanded='true'] .topp__burger::after { transform: translateY(-0.35rem) rotate(-45deg); }
+
+	.topp__meny {
+		flex-basis: 100%;
+	}
+	:global(.js) .topp__meny {
+		display: none;
+	}
+	:global(.js.meny-apen) .topp__meny {
+		display: block;
+	}
+	.topp__meny ul {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 1rem;
+		display: grid;
+		gap: 0.25rem;
+	}
+	.topp__meny a {
+		display: block;
+		padding: 0.8rem 1rem;
+		border-radius: var(--radius-liten);
+		text-decoration: none;
+		color: var(--plomme);
+		font-weight: 600;
+		font-size: 1.1rem;
+	}
+	.topp__meny a:hover {
+		background: var(--rosa-blek);
+	}
+	.topp__meny a[aria-current='page'] {
+		background: var(--rosa-blek);
+		box-shadow: inset 4px 0 0 var(--rosa-mork);
+	}
+	.topp__meny a.topp__cta {
+		background: var(--rosa-mork);
+		color: #fff;
+		text-align: center;
+		margin-top: 0.5rem;
+	}
+
+	@media (min-width: 64rem) {
+		.topp__rad {
+			flex-wrap: nowrap;
+		}
+		:global(.js) .topp__menyknapp {
+			display: none;
+		}
+		.topp__meny,
+		:global(.js) .topp__meny {
+			display: block;
+			flex-basis: auto;
+		}
+		.topp__meny ul {
+			display: flex;
+			align-items: center;
+			gap: 0.15rem;
+			padding: 0;
+		}
+		.topp__meny a {
+			font-size: 0.98rem;
+			padding: 0.55rem 0.8rem;
+		}
+		.topp__meny a[aria-current='page'] {
+			background: transparent;
+			box-shadow: inset 0 -3px 0 var(--rosa-mork);
+			border-radius: 0;
+		}
+		.topp__meny a.topp__cta {
+			margin: 0 0 0 0.5rem;
+			border-radius: 999px;
+			padding-inline: 1.2rem;
+		}
+		.topp__meny a.topp__cta[aria-current='page'] {
+			background: var(--plomme);
+			box-shadow: none;
+			border-radius: 999px;
+		}
+	}
+</style>

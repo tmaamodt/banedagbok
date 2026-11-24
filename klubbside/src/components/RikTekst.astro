@@ -1,0 +1,23 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import type { CustomComponentsMap } from '@tinacms/astro/types';
+import H2 from './rik/H2.astro';
+import { harTekst } from '../lib/data';
+
+interface Props {
+	innhold: unknown;
+	tinaFelt?: string;
+	class?: string;
+}
+
+const { innhold, tinaFelt, class: klasse } = Astro.props;
+const komponenter: CustomComponentsMap = { h1: H2 };
+---
+
+{
+	harTekst(innhold) ? (
+		<div class:list={['prosa', klasse]} data-tina-field={tinaFelt}>
+			<TinaMarkdown content={innhold as never} components={komponenter} />
+		</div>
+	) : null
+}

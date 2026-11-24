@@ -1,0 +1,113 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Innstillinger, Kontakt } from '../../lib/data';
+import { harTekst } from '../../lib/data';
+import Kontaktinfo from '../Kontaktinfo.astro';
+import { telLenke } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+import RikTekst from '../RikTekst.astro';
+import Ikon from '../Ikon.astro';
+
+interface Props {
+	side?: Kontakt | null;
+	innstillinger?: Innstillinger | null;
+}
+const { side, innstillinger } = Astro.props;
+const personer = (side?.personer ?? []).filter((p) => p !== null);
+---
+
+{
+	side && (
+		<>
+			<Sidetopp
+				overskrift={side.overskrift}
+				ingress={side.ingress}
+				overskriftFelt={tinaField(side, 'overskrift')}
+				ingressFelt={tinaField(side, 'ingress')}
+			/>
+			<Kontaktinfo innstillinger={innstillinger} />
+			{personer.length > 0 && (
+				<section class="seksjon seksjon--tonet" aria-labelledby="personer-tittel">
+					<div class="beholder">
+						<h2 id="personer-tittel" data-tina-field={tinaField(side, 'personerOverskrift')}>
+							{side.personerOverskrift || 'Kontaktpersoner'}
+						</h2>
+						<ul class="rutenett rutenett--3 personer" data-tina-field={tinaField(side, 'personer')}>
+							{personer.map((p) => (
+								<li class="kort person">
+									<h3 data-tina-field={tinaField(p, 'navn')}>{p.navn}</h3>
+									{p.rolle && (
+										<p class="person__rolle" data-tina-field={tinaField(p, 'rolle')}>
+											{p.rolle}
+										</p>
+									)}
+									<ul class="person__kontakt">
+										{p.epost && (
+											<li data-tina-field={tinaField(p, 'epost')}>
+												<Ikon navn="epost" storrelse={18} />
+												<a href={`mailto:${p.epost}`}>
+													<span class="sr-only">E-post: </span>
+													{p.epost}
+												</a>
+											</li>
+										)}
+										{p.telefon && (
+											<li data-tina-field={tinaField(p, 'telefon')}>
+												<Ikon navn="telefon" storrelse={18} />
+												<a href={telLenke(p.telefon)}>
+													<span class="sr-only">Telefon: </span>
+													{p.telefon}
+												</a>
+											</li>
+										)}
+									</ul>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+			{harTekst(side.body) && (
+				<section class="seksjon">
+					<div class="beholder">
+						<RikTekst innhold={side.body} tinaFelt={tinaField(side, 'body')} />
+					</div>
+				</section>
+			)}
+		</>
+	)
+}
+
+<style>
+	.personer {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+	.person h3 {
+		font-size: 1.6rem;
+		margin-bottom: 0.15rem;
+	}
+	.person__rolle {
+		color: var(--rosa-mork);
+		font-weight: 700;
+		margin-bottom: 0.9rem;
+	}
+	.person__kontakt {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+	.person__kontakt li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		overflow-wrap: anywhere;
+	}
+	.person__kontakt :global(svg) {
+		flex: none;
+		color: var(--tekst-dempet);
+	}
+</style>

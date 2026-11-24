@@ -1,0 +1,34 @@
+---
+/**
+ * Bilde fra Tina med alt-tekst. Mangler alt-tekst, behandles bildet som
+ * dekorativt (alt="") slik at skjermlesere hopper over det.
+ */
+import { sanitizeImageSrc } from '@tinacms/astro/sanitize';
+interface Props {
+	src?: string | null;
+	alt?: string | null;
+	bredde?: number;
+	hoyde?: number;
+	lat?: boolean;
+	class?: string;
+	tinaFelt?: string;
+	forhold?: string;
+}
+const { src, alt, bredde = 1200, hoyde = 800, lat = true, class: klasse, tinaFelt, forhold = '3 / 2' } = Astro.props;
+---
+
+{
+	src && (
+		<div class:list={['bilde-ramme', klasse]} style={`aspect-ratio: ${forhold}`} data-tina-field={tinaFelt}>
+			<img
+				src={sanitizeImageSrc(src)}
+				alt={alt ?? ''}
+				width={bredde}
+				height={hoyde}
+				loading={lat ? 'lazy' : 'eager'}
+				decoding="async"
+				fetchpriority={lat ? undefined : 'high'}
+			/>
+		</div>
+	)
+}

@@ -1,0 +1,15 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../layouts/Base.astro';
+import BliMedInnhold from '../components/islands/BliMedInnhold.astro';
+import { hentBliMed } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const side = (await hentBliMed()).data?.bliMed;
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse} bilde={side?.bilde}>
+	<TinaIsland name="bliMed" wrapper={islands.bliMed.wrapper} primary>
+		<BliMedInnhold side={side} />
+	</TinaIsland>
+</Base>

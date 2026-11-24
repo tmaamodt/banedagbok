@@ -1,0 +1,17 @@
+{
+  "klubbnavn": "Aurskog-Høland Jentefotball",
+  "slagord": "Dagens jenter – fremtidens jenter",
+  "beskrivelse": "Aurskog-Høland Jentefotball er en ny fotballklubb for jenter i alle aldre. Her er det plass til alle – nybegynnere og rutinerte, store og små.",
+  "logo": "/bilder/logo.png",
+  "kontakt": {
+    "epost": "post@ahjentefotball.no",
+    "telefon": "900 00 000",
+    "adresse": "Aursmoen idrettspark\n1930 Aurskog",
+    "kartlenke": "https://www.google.com/maps/search/?api=1&query=Aursmoen+idrettspark",
+    "orgnr": "000 000 000"
+  },
+  "sosiale": {
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/"
+  }
+}

@@ -1,0 +1,159 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { sanitizeHref } from '@tinacms/astro/sanitize';
+import type { BliMed } from '../../lib/data';
+import { harTekst } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+import Bilde from '../Bilde.astro';
+import RikTekst from '../RikTekst.astro';
+
+interface Props {
+	side?: BliMed | null;
+}
+const { side } = Astro.props;
+const steg = (side?.steg ?? []).filter((s) => s !== null);
+const faq = (side?.faq ?? []).filter((f) => f !== null);
+const pm = side?.paamelding;
+const pmLenke = pm?.lenke ? sanitizeHref(pm.lenke) : '/kontakt';
+const ekstern = /^https?:/.test(pmLenke);
+---
+
+{
+	side && (
+		<>
+			<Sidetopp
+				overskrift={side.overskrift}
+				ingress={side.ingress}
+				overskriftFelt={tinaField(side, 'overskrift')}
+				ingressFelt={tinaField(side, 'ingress')}
+			>
+				{pm?.tekst && (
+					<div class="knapper">
+						<a
+							href={pmLenke}
+							class="knapp knapp--mork"
+							data-tina-field={tinaField(pm, 'tekst')}
+							rel={ekstern ? 'noopener' : undefined}
+						>
+							{pm.tekst}
+							{ekstern && <span class="sr-only">(åpner påmeldingsskjema)</span>}
+						</a>
+					</div>
+				)}
+			</Sidetopp>
+
+			{steg.length > 0 && (
+				<section class="seksjon" aria-labelledby="steg-tittel">
+					<div class="beholder">
+						<h2 id="steg-tittel" data-tina-field={tinaField(side, 'stegOverskrift')}>
+							{side.stegOverskrift || 'Slik blir du med'}
+						</h2>
+						<ol class="rutenett rutenett--3 steg" data-tina-field={tinaField(side, 'steg')}>
+							{steg.map((s, i) => (
+								<li class="kort">
+									<span class="nummer" aria-hidden="true">{i + 1}</span>
+									<h3 data-tina-field={tinaField(s, 'tittel')}>{s.tittel}</h3>
+									{s.tekst && <p data-tina-field={tinaField(s, 'tekst')}>{s.tekst}</p>}
+								</li>
+							))}
+						</ol>
+					</div>
+				</section>
+			)}
+
+			{(harTekst(side.body) || side.bilde) && (
+				<section class="seksjon seksjon--tonet">
+					<div class="beholder praktisk">
+						<RikTekst innhold={side.body} tinaFelt={tinaField(side, 'body')} />
+						{side.bilde && (
+							<Bilde src={side.bilde} alt={side.bildeAlt} bredde={900} hoyde={600} tinaFelt={tinaField(side, 'bilde')} />
+						)}
+					</div>
+				</section>
+			)}
+
+			{faq.length > 0 && (
+				<section class="seksjon" aria-labelledby="faq-tittel">
+					<div class="beholder smal">
+						<h2 id="faq-tittel" data-tina-field={tinaField(side, 'faqOverskrift')}>
+							{side.faqOverskrift || 'Spørsmål og svar'}
+						</h2>
+						<div class="faq" data-tina-field={tinaField(side, 'faq')}>
+							{faq.map((f) => (
+								<details>
+									<summary data-tina-field={tinaField(f, 'sporsmal')}>{f.sporsmal}</summary>
+									{f.svar && <p data-tina-field={tinaField(f, 'svar')}>{f.svar}</p>}
+								</details>
+							))}
+						</div>
+					</div>
+				</section>
+			)}
+		</>
+	)
+}
+
+<style>
+	.steg {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+	.praktisk {
+		display: grid;
+		gap: 2rem;
+		align-items: center;
+	}
+	@media (min-width: 56rem) {
+		.praktisk {
+			grid-template-columns: 1.3fr 1fr;
+			gap: 4rem;
+		}
+	}
+	.faq {
+		display: grid;
+		gap: 0.75rem;
+		margin-top: 1.25rem;
+	}
+	details {
+		background: var(--flate);
+		border: 1px solid var(--kant);
+		border-radius: var(--radius-liten);
+		box-shadow: var(--skygge);
+	}
+	summary {
+		cursor: pointer;
+		list-style: none;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.25rem;
+		font-weight: 700;
+		font-size: 1.1rem;
+		min-height: 3rem;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '+';
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		background: var(--rosa-blek);
+		color: var(--rosa-mork);
+		font-size: 1.4rem;
+		line-height: 1;
+	}
+	details[open] summary::after {
+		content: '–';
+	}
+	details p {
+		margin: 0;
+		padding: 0 1.25rem 1.25rem;
+	}
+</style>

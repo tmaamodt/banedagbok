@@ -1,0 +1,40 @@
+{
+  "seoTittel": "Aurskog-Høland Jentefotball",
+  "seoBeskrivelse": "",
+  "hero": {
+    "merkelapp": "Ny klubb · Est. 2026",
+    "overskrift": "Fotball for jenter – på jentenes premisser",
+    "ingress": "Vi er en helt ny klubb i Aurskog-Høland. Her får alle jenter spille, lære og ha det gøy sammen – uansett nivå.",
+    "bilde": "/bilder/ny-drakt.jpg",
+    "bildeAlt": "Klubbens nye rosa og svarte drakt med klubblogo på brystet og shortsen.",
+    "knappTekst": "Bli med på trening",
+    "knapp2Tekst": "Se treningstider"
+  },
+  "intro": {
+    "overskrift": "Dagens jenter – fremtidens jenter",
+    "tekst": "Aurskog-Høland Jentefotball ble startet i 2026 av foreldre, trenere og spillere som ville gi jentene i kommunen et eget fotballmiljø. Vi vil at flere jenter skal oppdage gleden ved fotball – og fortsette med den."
+  },
+  "punkter": [
+    {
+      "tittel": "Plass til alle",
+      "tekst": "Du trenger ikke å ha spilt før. Vi tilpasser treningene slik at alle får mestring."
+    },
+    {
+      "tittel": "Trygge trenere",
+      "tekst": "Alle trenere har politiattest og går på trenerkurs i regi av NFF."
+    },
+    {
+      "tittel": "Venner for livet",
+      "tekst": "Fotball er mer enn mål og poeng. Hos oss er laget en gjeng."
+    }
+  ],
+  "nyheter": {
+    "overskrift": "Siste nytt",
+    "lenkeTekst": "Alle nyheter"
+  },
+  "oppfordring": {
+    "overskrift": "Klar for å prøve?",
+    "tekst": "De to første treningene er gratis. Ta med drikkeflaske, joggesko eller fotballsko – og godt humør!",
+    "knappTekst": "Slik blir du med"
+  }
+}

@@ -1,0 +1,16 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../layouts/Base.astro';
+import ForsideInnhold from '../components/islands/ForsideInnhold.astro';
+import { hentForside, listNyheter } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const side = (await hentForside()).data?.forside;
+const nyheter = await listNyheter();
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse}>
+	<TinaIsland name="forside" wrapper={islands.forside.wrapper} primary>
+		<ForsideInnhold side={side} nyheter={nyheter} />
+	</TinaIsland>
+</Base>

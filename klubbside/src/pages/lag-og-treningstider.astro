@@ -1,0 +1,15 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../layouts/Base.astro';
+import LagInnhold from '../components/islands/LagInnhold.astro';
+import { hentLag } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const side = (await hentLag()).data?.lag;
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse}>
+	<TinaIsland name="lag" wrapper={islands.lag.wrapper} primary>
+		<LagInnhold side={side} />
+	</TinaIsland>
+</Base>

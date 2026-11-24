@@ -1,0 +1,21 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Nyhetsside } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+
+interface Props {
+	side?: Nyhetsside | null;
+}
+const { side } = Astro.props;
+---
+
+{
+	side && (
+		<Sidetopp
+			overskrift={side.overskrift}
+			ingress={side.ingress}
+			overskriftFelt={tinaField(side, 'overskrift')}
+			ingressFelt={tinaField(side, 'ingress')}
+		/>
+	)
+}

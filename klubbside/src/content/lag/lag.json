@@ -1,0 +1,47 @@
+{
+  "seoTittel": "Lag og treningstider",
+  "seoBeskrivelse": "",
+  "overskrift": "Lag og treningstider",
+  "ingress": "Her finner du alle lagene våre og når de trener. Nye spillere er alltid velkommen – bare møt opp!",
+  "lag": [
+    {
+      "navn": "Jenter 6–8 år",
+      "alder": "Født 2018–2020",
+      "beskrivelse": "Lek med ball, mye moro og første møte med fotball. Foreldre er velkomne til å se på.",
+      "trenere": "Navn Navnesen, Navn Navnesen",
+      "kontakt": "post@ahjentefotball.no",
+      "bilde": "",
+      "bildeAlt": "",
+      "treninger": [
+        { "dag": "Tirsdag", "fra": "17:00", "til": "18:00", "sted": "Aursmoen kunstgress" }
+      ]
+    },
+    {
+      "navn": "Jenter 9–11 år",
+      "alder": "Født 2015–2017",
+      "beskrivelse": "Vi lærer teknikk, samspill og spiller seriekamper i 7er-fotball.",
+      "trenere": "Navn Navnesen",
+      "kontakt": "post@ahjentefotball.no",
+      "bilde": "",
+      "bildeAlt": "",
+      "treninger": [
+        { "dag": "Mandag", "fra": "17:30", "til": "18:45", "sted": "Aursmoen kunstgress" },
+        { "dag": "Torsdag", "fra": "17:30", "til": "18:45", "sted": "Aursmoen kunstgress" }
+      ]
+    },
+    {
+      "navn": "Jenter 12–14 år",
+      "alder": "Født 2012–2014",
+      "beskrivelse": "9er-fotball, seriekamper og cup. Både nye og erfarne spillere er velkomne.",
+      "trenere": "Navn Navnesen",
+      "kontakt": "post@ahjentefotball.no",
+      "bilde": "",
+      "bildeAlt": "",
+      "treninger": [
+        { "dag": "Mandag", "fra": "18:45", "til": "20:00", "sted": "Aursmoen kunstgress" },
+        { "dag": "Onsdag", "fra": "18:00", "til": "19:30", "sted": "Aursmoen kunstgress" }
+      ]
+    }
+  ],
+  "merknad": "Vi tar pause i skoleferiene. Endringer varsles i lagets gruppe og under «Nyheter»."
+}

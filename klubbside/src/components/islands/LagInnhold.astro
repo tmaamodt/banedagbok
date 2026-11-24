@@ -1,0 +1,293 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Lag } from '../../lib/data';
+import { telLenke } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+import Bilde from '../Bilde.astro';
+import Ikon from '../Ikon.astro';
+
+interface Props {
+	side?: Lag | null;
+}
+const { side } = Astro.props;
+const alleLag = (side?.lag ?? []).filter((l) => l !== null);
+
+const rekkefolge = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
+const sortert = <T extends { dag?: string | null; fra?: string | null }>(liste: (T | null)[] | null | undefined) =>
+	(liste ?? [])
+		.filter((t): t is T => t !== null)
+		.sort((a, b) => rekkefolge.indexOf(a.dag ?? '') - rekkefolge.indexOf(b.dag ?? '') || (a.fra ?? '').localeCompare(b.fra ?? ''));
+
+const kontaktLenke = (k: string) => (k.includes('@') ? `mailto:${k}` : telLenke(k));
+const id = (navn: string) =>
+	'lag-' +
+	navn
+		.toLowerCase()
+		.replace(/æ/g, 'ae')
+		.replace(/ø/g, 'o')
+		.replace(/å/g, 'a')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+---
+
+{
+	side && (
+		<>
+			<Sidetopp
+				overskrift={side.overskrift}
+				ingress={side.ingress}
+				overskriftFelt={tinaField(side, 'overskrift')}
+				ingressFelt={tinaField(side, 'ingress')}
+			>
+				{alleLag.length > 1 && (
+					<nav class="hopp" aria-label="Hopp til lag">
+						<ul>
+							{alleLag.map((l) => (
+								<li>
+									<a href={`#${id(l.navn)}`}>{l.navn}</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				)}
+			</Sidetopp>
+
+			<section class="seksjon">
+				<div class="beholder">
+					<ul class="lagliste" data-tina-field={tinaField(side, 'lag')}>
+						{alleLag.map((l) => {
+							const treninger = sortert(l.treninger);
+							return (
+								<li class="lag" id={id(l.navn)}>
+									<div class="lag__hode">
+										<div>
+											<h2 class="lag__navn" data-tina-field={tinaField(l, 'navn')}>
+												{l.navn}
+											</h2>
+											{l.alder && (
+												<p class="lag__alder" data-tina-field={tinaField(l, 'alder')}>
+													{l.alder}
+												</p>
+											)}
+										</div>
+									</div>
+									<div class="lag__kropp">
+										<div class="lag__info">
+											{l.beskrivelse && <p data-tina-field={tinaField(l, 'beskrivelse')}>{l.beskrivelse}</p>}
+											<dl class="lag__fakta">
+												{l.trenere && (
+													<div data-tina-field={tinaField(l, 'trenere')}>
+														<dt>
+															<Ikon navn="person" storrelse={18} /> Trenere
+														</dt>
+														<dd>{l.trenere}</dd>
+													</div>
+												)}
+												{l.kontakt && (
+													<div data-tina-field={tinaField(l, 'kontakt')}>
+														<dt>
+															<Ikon navn={l.kontakt.includes('@') ? 'epost' : 'telefon'} storrelse={18} /> Kontakt
+														</dt>
+														<dd>
+															<a href={kontaktLenke(l.kontakt)}>{l.kontakt}</a>
+														</dd>
+													</div>
+												)}
+											</dl>
+											{l.bilde && (
+												<Bilde src={l.bilde} alt={l.bildeAlt} bredde={900} hoyde={600} tinaFelt={tinaField(l, 'bilde')} />
+											)}
+										</div>
+										<div class="lag__tider" data-tina-field={tinaField(l, 'treninger')}>
+											{treninger.length > 0 ? (
+												<table>
+													<caption>
+														<Ikon navn="klokke" storrelse={18} /> Treningstider <span class="sr-only">for {l.navn}</span>
+													</caption>
+													<thead>
+														<tr>
+															<th scope="col">Dag</th>
+															<th scope="col">Tid</th>
+															<th scope="col">Sted</th>
+														</tr>
+													</thead>
+													<tbody>
+														{treninger.map((t) => (
+															<tr data-tina-field={tinaField(t, 'dag')}>
+																<th scope="row">{t.dag}</th>
+																<td class="tid">
+																	<time>{t.fra}</time>–<time>{t.til}</time>
+																</td>
+																<td>{t.sted}</td>
+															</tr>
+														))}
+													</tbody>
+												</table>
+											) : (
+												<p class="lag__ingen">Treningstider kommer.</p>
+											)}
+										</div>
+									</div>
+								</li>
+							);
+						})}
+					</ul>
+					{side.merknad && (
+						<p class="merknad" data-tina-field={tinaField(side, 'merknad')}>
+							{side.merknad}
+						</p>
+					)}
+					<div class="knapper">
+						<a href="/bli-med" class="knapp knapp--primar">Slik blir du med</a>
+					</div>
+				</div>
+			</section>
+		</>
+	)
+}
+
+<style>
+	.hopp ul {
+		list-style: none;
+		padding: 0;
+		margin: 1.75rem 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.hopp a {
+		display: inline-block;
+		padding: 0.5rem 1rem;
+		border-radius: 999px;
+		background: var(--plomme);
+		color: #fff;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+	.hopp a:hover {
+		background: var(--plomme-2);
+		text-decoration: underline;
+	}
+
+	.lagliste {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 2rem;
+	}
+	.lag {
+		background: var(--flate);
+		border-radius: var(--radius);
+		box-shadow: var(--skygge);
+		border: 1px solid var(--kant);
+		overflow: hidden;
+		scroll-margin-top: 6rem;
+	}
+	.lag__hode {
+		background: var(--plomme);
+		color: #fff;
+		padding: 1.25rem 1.5rem;
+		border-bottom: 5px solid var(--rosa);
+	}
+	.lag__navn {
+		margin: 0;
+		font-size: clamp(1.75rem, 5vw, 2.25rem);
+	}
+	.lag__alder {
+		margin: 0.25rem 0 0;
+		color: var(--gull);
+		font-weight: 600;
+	}
+	.lag__kropp {
+		display: grid;
+		gap: 1.5rem;
+		padding: 1.5rem;
+	}
+	@media (min-width: 56rem) {
+		.lag__kropp {
+			grid-template-columns: 1fr 1.1fr;
+			gap: 2.5rem;
+		}
+	}
+	.lag__fakta {
+		margin: 0 0 1.25rem;
+		display: grid;
+		gap: 0.75rem;
+	}
+	.lag__fakta dt {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: 700;
+		font-size: 0.9rem;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--tekst-dempet);
+	}
+	.lag__fakta dd {
+		margin: 0.1rem 0 0;
+	}
+	.lag__fakta :global(svg) {
+		color: var(--rosa-mork);
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 1rem;
+	}
+	caption {
+		text-align: left;
+		font-family: var(--font-tittel);
+		font-weight: 800;
+		text-transform: uppercase;
+		font-size: 1.35rem;
+		margin-bottom: 0.6rem;
+		caption-side: top;
+	}
+	caption :global(svg) {
+		color: var(--rosa-mork);
+		display: inline-block;
+		vertical-align: -0.1em;
+		margin-right: 0.2rem;
+	}
+	thead th {
+		text-align: left;
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--tekst-dempet);
+		padding: 0 0.75rem 0.5rem 0;
+		border-bottom: 2px solid var(--plomme);
+	}
+	tbody th,
+	tbody td {
+		text-align: left;
+		padding: 0.8rem 0.75rem 0.8rem 0;
+		border-bottom: 1px solid var(--kant);
+		vertical-align: top;
+	}
+	tbody th {
+		font-weight: 700;
+	}
+	.tid {
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+		color: var(--rosa-mork);
+	}
+	.lag__ingen {
+		color: var(--tekst-dempet);
+		font-style: italic;
+	}
+	.merknad {
+		margin-top: 2rem;
+		padding: 1rem 1.25rem;
+		background: var(--rosa-blek);
+		border-left: 5px solid var(--rosa);
+		border-radius: var(--radius-liten);
+		max-width: var(--smal);
+	}
+</style>

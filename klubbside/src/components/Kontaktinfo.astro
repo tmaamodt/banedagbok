@@ -1,0 +1,109 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { sanitizeHref } from '@tinacms/astro/sanitize';
+import type { Innstillinger } from '../lib/data';
+import { telLenke } from '../lib/data';
+import Ikon from './Ikon.astro';
+
+interface Props {
+	innstillinger?: Innstillinger | null;
+}
+const { innstillinger } = Astro.props;
+const k = innstillinger?.kontakt;
+const s = innstillinger?.sosiale;
+---
+
+{
+	k && (
+		<section class="seksjon kontaktinfo" aria-labelledby="kontaktinfo-tittel">
+			<div class="beholder">
+				<h2 id="kontaktinfo-tittel" class="sr-only">
+					Kontaktinformasjon
+				</h2>
+				<ul class="rutenett rutenett--3 kanaler">
+					{k.epost && (
+						<li class="kanal" data-tina-field={tinaField(k, 'epost')}>
+							<span class="kanal__ikon">
+								<Ikon navn="epost" storrelse={26} />
+							</span>
+							<h3>E-post</h3>
+							<a href={`mailto:${k.epost}`}>{k.epost}</a>
+						</li>
+					)}
+					{k.telefon && (
+						<li class="kanal" data-tina-field={tinaField(k, 'telefon')}>
+							<span class="kanal__ikon">
+								<Ikon navn="telefon" storrelse={26} />
+							</span>
+							<h3>Telefon</h3>
+							<a href={telLenke(k.telefon)}>{k.telefon}</a>
+						</li>
+					)}
+					{k.adresse && (
+						<li class="kanal" data-tina-field={tinaField(k, 'adresse')}>
+							<span class="kanal__ikon">
+								<Ikon navn="sted" storrelse={26} />
+							</span>
+							<h3>Her finner du oss</h3>
+							<p class="kanal__adresse">{k.adresse}</p>
+							{k.kartlenke && (
+								<a href={sanitizeHref(k.kartlenke)} class="pil-lenke" rel="noopener" data-tina-field={tinaField(k, 'kartlenke')}>
+									Vis i kart
+								</a>
+							)}
+						</li>
+					)}
+				</ul>
+				{(s?.facebook || s?.instagram) && (
+					<p class="kontaktinfo__sosiale">
+						Følg oss også på{' '}
+						{s?.facebook && <a href={sanitizeHref(s.facebook)} rel="noopener" data-tina-field={tinaField(s, 'facebook')}>Facebook</a>}
+						{s?.facebook && s?.instagram && ' og '}
+						{s?.instagram && <a href={sanitizeHref(s.instagram)} rel="noopener" data-tina-field={tinaField(s, 'instagram')}>Instagram</a>}.
+					</p>
+				)}
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.kanaler {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.kanal {
+		background: var(--flate);
+		border-radius: var(--radius);
+		border: 1px solid var(--kant);
+		box-shadow: var(--skygge);
+		padding: 1.5rem;
+		overflow-wrap: anywhere;
+	}
+	.kanal__ikon {
+		display: inline-grid;
+		place-items: center;
+		width: 3.25rem;
+		height: 3.25rem;
+		border-radius: 1rem;
+		background: var(--rosa-mork);
+		color: #fff;
+		margin-bottom: 1rem;
+	}
+	.kanal h3 {
+		margin-bottom: 0.3rem;
+	}
+	.kanal a {
+		font-weight: 600;
+		font-size: 1.1rem;
+	}
+	.kanal__adresse {
+		white-space: pre-line;
+		margin-bottom: 0.5rem;
+	}
+	.kontaktinfo__sosiale {
+		margin: 1.75rem 0 0;
+		font-size: 1.1rem;
+	}
+</style>

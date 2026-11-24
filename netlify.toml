@@ -1,0 +1,31 @@
+# Netlify-oppsett for klubbsiden (Aurskog-Høland Jentefotball).
+# Siden ligger i mappa klubbside/. Resten av repoet (banedagboken) publiseres
+# fortsatt med GitHub Pages og påvirkes ikke.
+
+[build]
+  base = "klubbside"
+  command = "npm run build"
+  publish = "dist"
+  # Bygg bare på nytt når noe i klubbside/ er endret.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Redaktørsiden skal ikke dukke opp i søkemotorer.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Bilder og skrifter med versjonerte navn kan mellomlagres lenge.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

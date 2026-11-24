@@ -1,0 +1,100 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { formaterDato, isoDato, type NyhetListeElement } from '../lib/data';
+import Bilde from './Bilde.astro';
+
+interface Props {
+	nyhet: NyhetListeElement;
+	overskriftNiva?: 'h2' | 'h3';
+}
+const { nyhet, overskriftNiva = 'h3' } = Astro.props;
+const Tittel = overskriftNiva;
+---
+
+<article class="nyhetkort">
+	{
+		nyhet.bilde ? (
+			<Bilde src={nyhet.bilde} alt="" bredde={720} hoyde={450} forhold="16 / 10" class="nyhetkort__bilde" />
+		) : (
+			<div class="nyhetkort__bilde nyhetkort__bilde--tom" aria-hidden="true" />
+		)
+	}
+	<div class="nyhetkort__tekst">
+		<p class="nyhetkort__dato"><time datetime={isoDato(nyhet.dato)}>{formaterDato(nyhet.dato)}</time></p>
+		<Tittel class="nyhetkort__tittel">
+			<a href={`/nyheter/${nyhet._sys.filename}`} data-tina-field={tinaField(nyhet, 'tittel')}>{nyhet.tittel}</a>
+		</Tittel>
+		{nyhet.ingress && <p class="nyhetkort__ingress">{nyhet.ingress}</p>}
+	</div>
+</article>
+
+<style>
+	.nyhetkort {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		background: var(--flate);
+		border-radius: var(--radius);
+		overflow: hidden;
+		box-shadow: var(--skygge);
+		border: 1px solid var(--kant);
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+	.nyhetkort:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 14px 30px -12px rgb(43 11 51 / 0.35);
+	}
+	.nyhetkort :global(.nyhetkort__bilde) {
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.nyhetkort__bilde--tom {
+		aspect-ratio: 16 / 10;
+		background:
+			repeating-linear-gradient(-55deg, transparent 0 1.6rem, rgb(255 255 255 / 0.15) 1.6rem 1.9rem),
+			linear-gradient(135deg, var(--rosa-lys), var(--rosa));
+	}
+	.nyhetkort__tekst {
+		padding: 1.25rem 1.4rem 1.5rem;
+	}
+	.nyhetkort__dato {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--tekst-dempet);
+		margin-bottom: 0.4rem;
+	}
+	.nyhetkort__tittel {
+		font-size: 1.5rem;
+		margin-bottom: 0.5rem;
+	}
+	.nyhetkort__tittel a {
+		color: var(--plomme);
+		text-decoration: none;
+	}
+	/* Hele kortet er klikkbart, men lenken er bare tittelen (bedre for skjermleser) */
+	.nyhetkort__tittel a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.nyhetkort:hover .nyhetkort__tittel a {
+		text-decoration: underline;
+		text-decoration-color: var(--rosa);
+	}
+	.nyhetkort:focus-within {
+		outline: 3px solid var(--fokus);
+		outline-offset: 3px;
+	}
+	.nyhetkort__tittel a:focus-visible {
+		outline: none;
+	}
+	.nyhetkort__ingress {
+		margin: 0;
+		color: var(--tekst-dempet);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.nyhetkort:hover {
+			transform: none;
+		}
+	}
+</style>

@@ -1,0 +1,42 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../../layouts/Base.astro';
+import NyhetssideTopp from '../../components/islands/NyhetssideTopp.astro';
+import NyhetKort from '../../components/NyhetKort.astro';
+import { hentNyhetsside, listNyheter } from '../../lib/data';
+import { islands } from '../../lib/islands';
+
+const side = (await hentNyhetsside()).data?.nyhetsside;
+const nyheter = await listNyheter();
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse}>
+	<TinaIsland name="nyhetsside" wrapper={islands.nyhetsside.wrapper} primary>
+		<NyhetssideTopp side={side} />
+	</TinaIsland>
+	<section class="seksjon" aria-label="Nyhetsliste">
+		<div class="beholder">
+			{
+				nyheter.length > 0 ? (
+					<ul class="rutenett rutenett--3 liste">
+						{nyheter.map((n) => (
+							<li>
+								<NyhetKort nyhet={n} overskriftNiva="h2" />
+							</li>
+						))}
+					</ul>
+				) : (
+					<p>Ingen nyheter ennå – følg med!</p>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.liste {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+</style>

@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Topp from '../components/Topp.astro';
+import Bunn from '../components/Bunn.astro';
+import { hentInnstillinger } from '../lib/data';
+import { islands } from '../lib/islands';
+
+interface Props {
+	tittel?: string | null;
+	beskrivelse?: string | null;
+	bilde?: string | null;
+	type?: 'website' | 'article';
+}
+
+const innstillinger = (await hentInnstillinger()).data?.innstillinger ?? null;
+const klubbnavn = innstillinger?.klubbnavn ?? 'Aurskog-Høland Jentefotball';
+const { tittel, beskrivelse, bilde, type = 'website' } = Astro.props;
+
+const sti = Astro.url.pathname.replace(/\/$/, '') || '/';
+const fullTittel = !tittel || tittel === klubbnavn ? klubbnavn : `${tittel} – ${klubbnavn}`;
+const tekst = beskrivelse || innstillinger?.beskrivelse || '';
+const kanonisk = new URL(Astro.url.pathname, Astro.site);
+const delingsbilde = new URL(bilde || '/delingsbilde.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="nb">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTittel}</title>
+		{tekst && <meta name="description" content={tekst} />}
+		<link rel="canonical" href={kanonisk} />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#fa3f9a" />
+
+		<meta property="og:type" content={type} />
+		<meta property="og:locale" content="nb_NO" />
+		<meta property="og:site_name" content={klubbnavn} />
+		<meta property="og:title" content={fullTittel} />
+		{tekst && <meta property="og:description" content={tekst} />}
+		<meta property="og:url" content={kanonisk} />
+		<meta property="og:image" content={delingsbilde} />
+		<meta name="twitter:card" content="summary_large_image" />
+	</head>
+	<body>
+		<a class="hopp-til-innhold" href="#innhold">Hopp til innholdet</a>
+		<TinaIsland name="topp" wrapper={islands.topp.wrapper} params={{ sti }}>
+			<Topp innstillinger={innstillinger} sti={sti} />
+		</TinaIsland>
+		<main id="innhold" tabindex="-1">
+			<slot />
+		</main>
+		<TinaIsland name="bunn" wrapper={islands.bunn.wrapper}>
+			<Bunn innstillinger={innstillinger} />
+		</TinaIsland>
+	</body>
+</html>

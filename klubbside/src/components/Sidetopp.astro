@@ -1,0 +1,20 @@
+---
+/** Farget toppfelt med H1 og ingress – brukes på alle undersider. */
+interface Props {
+	overskrift?: string | null;
+	ingress?: string | null;
+	overskriftFelt?: string;
+	ingressFelt?: string;
+	merkelapp?: string | null;
+}
+const { overskrift, ingress, overskriftFelt, ingressFelt, merkelapp } = Astro.props;
+---
+
+<section class="sidetopp" aria-labelledby="sidetittel">
+	<div class="beholder">
+		{merkelapp && <p class="merkelapp">{merkelapp}</p>}
+		<h1 id="sidetittel" data-tina-field={overskriftFelt}>{overskrift}</h1>
+		{ingress && <p class="ingress" data-tina-field={ingressFelt}>{ingress}</p>}
+		<slot />
+	</div>
+</section>

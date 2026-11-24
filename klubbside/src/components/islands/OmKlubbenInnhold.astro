@@ -1,0 +1,97 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { OmKlubben } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+import Bilde from '../Bilde.astro';
+import RikTekst from '../RikTekst.astro';
+
+interface Props {
+	side?: OmKlubben | null;
+}
+const { side } = Astro.props;
+const verdier = (side?.verdier ?? []).filter((v) => v !== null);
+---
+
+{
+	side && (
+		<>
+			<Sidetopp
+				overskrift={side.overskrift}
+				ingress={side.ingress}
+				overskriftFelt={tinaField(side, 'overskrift')}
+				ingressFelt={tinaField(side, 'ingress')}
+			/>
+
+			<section class="seksjon">
+				<div class="beholder om">
+					<RikTekst innhold={side.body} tinaFelt={tinaField(side, 'body')} />
+					{side.bilde && (
+						<Bilde
+							src={side.bilde}
+							alt={side.bildeAlt}
+							bredde={900}
+							hoyde={900}
+							forhold="1 / 1"
+							class="om__bilde"
+							tinaFelt={tinaField(side, 'bilde')}
+						/>
+					)}
+				</div>
+			</section>
+
+			{verdier.length > 0 && (
+				<section class="seksjon seksjon--mork" aria-labelledby="verdier-tittel">
+					<div class="beholder">
+						<h2 id="verdier-tittel" class="verdier__tittel" data-tina-field={tinaField(side, 'verdierOverskrift')}>
+							{side.verdierOverskrift || 'Våre verdier'}
+						</h2>
+						<ul class="rutenett rutenett--3 verdier" data-tina-field={tinaField(side, 'verdier')}>
+							{verdier.map((v) => (
+								<li class="verdi">
+									<h3 data-tina-field={tinaField(v, 'tittel')}>{v.tittel}</h3>
+									{v.tekst && <p data-tina-field={tinaField(v, 'tekst')}>{v.tekst}</p>}
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+		</>
+	)
+}
+
+<style>
+	.om {
+		display: grid;
+		gap: 2.5rem;
+		align-items: start;
+	}
+	@media (min-width: 56rem) {
+		.om {
+			grid-template-columns: 1.4fr 1fr;
+			gap: 4rem;
+		}
+	}
+	.om :global(.om__bilde) {
+		max-width: 26rem;
+	}
+	.verdier__tittel {
+		color: var(--gull);
+	}
+	.verdier {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+	.verdi {
+		border-top: 4px solid var(--rosa-lys);
+		padding-top: 1.25rem;
+	}
+	.verdi h3 {
+		color: #fff;
+	}
+	.verdi p {
+		margin: 0;
+		color: rgb(255 255 255 / 0.88);
+	}
+</style>

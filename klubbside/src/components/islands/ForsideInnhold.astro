@@ -1,0 +1,266 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Forside, NyhetListeElement } from '../../lib/data';
+import Bilde from '../Bilde.astro';
+import RikTekst from '../RikTekst.astro';
+import NyhetKort from '../NyhetKort.astro';
+
+interface Props {
+	side?: Forside | null;
+	nyheter?: NyhetListeElement[];
+}
+const { side, nyheter = [] } = Astro.props;
+const hero = side?.hero;
+const intro = side?.intro;
+const punkter = (side?.punkter ?? []).filter((p) => p !== null);
+const ny = side?.nyheter;
+const opp = side?.oppfordring;
+const siste = nyheter.slice(0, 3);
+---
+
+{
+	side && (
+		<>
+			<section class="hero" aria-labelledby="sidetittel">
+				<div class="beholder hero__rutenett">
+					<div class="hero__tekst">
+						{hero?.merkelapp && (
+							<p class="merkelapp" data-tina-field={tinaField(hero, 'merkelapp')}>
+								{hero.merkelapp}
+							</p>
+						)}
+						<h1 id="sidetittel" data-tina-field={hero ? tinaField(hero, 'overskrift') : undefined}>
+							{hero?.overskrift}
+						</h1>
+						{hero?.ingress && (
+							<p class="ingress" data-tina-field={tinaField(hero, 'ingress')}>
+								{hero.ingress}
+							</p>
+						)}
+						<div class="knapper">
+							{hero?.knappTekst && (
+								<a href="/bli-med" class="knapp knapp--mork" data-tina-field={tinaField(hero, 'knappTekst')}>
+									{hero.knappTekst}
+								</a>
+							)}
+							{hero?.knapp2Tekst && (
+								<a
+									href="/lag-og-treningstider"
+									class="knapp knapp--omriss"
+									data-tina-field={tinaField(hero, 'knapp2Tekst')}
+								>
+									{hero.knapp2Tekst}
+								</a>
+							)}
+						</div>
+					</div>
+					{hero?.bilde && (
+						<div class="hero__bilde">
+							<Bilde
+								src={hero.bilde}
+								alt={hero.bildeAlt}
+								bredde={1200}
+								hoyde={1312}
+								forhold="1 / 1.05"
+								lat={false}
+								tinaFelt={tinaField(hero, 'bilde')}
+							/>
+						</div>
+					)}
+				</div>
+			</section>
+
+			{(intro?.overskrift || intro?.tekst) && (
+				<section class="seksjon" aria-labelledby="intro-tittel">
+					<div class="beholder intro">
+						<h2 id="intro-tittel" data-tina-field={intro ? tinaField(intro, 'overskrift') : undefined}>
+							{intro?.overskrift}
+						</h2>
+						<RikTekst innhold={intro?.tekst} tinaFelt={intro ? tinaField(intro, 'tekst') : undefined} class="intro__tekst" />
+					</div>
+				</section>
+			)}
+
+			{punkter.length > 0 && (
+				<section class="seksjon seksjon--tonet punkter" aria-label="Hvorfor bli med" data-tina-field={tinaField(side, 'punkter')}>
+					<ul class="beholder rutenett rutenett--3 punkter__liste">
+						{punkter.map((p, i) => (
+							<li class="kort">
+								<span class="nummer" aria-hidden="true">{i + 1}</span>
+								<h3 data-tina-field={tinaField(p, 'tittel')}>{p.tittel}</h3>
+								{p.tekst && <p data-tina-field={tinaField(p, 'tekst')}>{p.tekst}</p>}
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+
+			{siste.length > 0 && (
+				<section class="seksjon" aria-labelledby="nyheter-tittel">
+					<div class="beholder">
+						<div class="seksjon__hode">
+							<h2 id="nyheter-tittel" data-tina-field={ny ? tinaField(ny, 'overskrift') : undefined}>
+								{ny?.overskrift || 'Siste nytt'}
+							</h2>
+							<a href="/nyheter" class="pil-lenke" data-tina-field={ny ? tinaField(ny, 'lenkeTekst') : undefined}>
+								{ny?.lenkeTekst || 'Alle nyheter'}
+							</a>
+						</div>
+						<ul class="rutenett rutenett--3 nyhetsliste">
+							{siste.map((n) => (
+								<li>
+									<NyhetKort nyhet={n} />
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
+
+			{opp?.overskrift && (
+				<section class="seksjon oppfordring-ytre" aria-labelledby="oppfordring-tittel">
+					<div class="beholder">
+						<div class="oppfordring">
+							<h2 id="oppfordring-tittel" data-tina-field={tinaField(opp, 'overskrift')}>
+								{opp.overskrift}
+							</h2>
+							{opp.tekst && <p data-tina-field={tinaField(opp, 'tekst')}>{opp.tekst}</p>}
+							{opp.knappTekst && (
+								<a href="/bli-med" class="knapp knapp--gull" data-tina-field={tinaField(opp, 'knappTekst')}>
+									{opp.knappTekst}
+								</a>
+							)}
+						</div>
+					</div>
+				</section>
+			)}
+		</>
+	)
+}
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		background: var(--rosa-lys);
+		color: var(--plomme);
+		padding-block: clamp(2.5rem, 7vw, 5rem);
+	}
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(-55deg, transparent 0 3.2rem, rgb(255 255 255 / 0.09) 3.2rem 3.7rem);
+		pointer-events: none;
+	}
+	.hero::after {
+		/* svart stripe nederst, som ermene på drakten */
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 0.6rem;
+		background: var(--plomme);
+	}
+	.hero__rutenett {
+		position: relative;
+		display: grid;
+		gap: 2.5rem;
+		align-items: center;
+	}
+	@media (min-width: 56rem) {
+		.hero__rutenett {
+			grid-template-columns: 1.15fr 0.85fr;
+		}
+	}
+	.hero h1 {
+		font-size: clamp(2.75rem, 10vw, 5.5rem);
+	}
+	.hero__bilde {
+		max-width: 28rem;
+		width: 100%;
+		justify-self: center;
+		transform: rotate(2deg);
+	}
+	.hero__bilde :global(.bilde-ramme) {
+		border: 6px solid #fff;
+		box-shadow: 0 24px 48px -20px rgb(43 11 51 / 0.55);
+		background: #fff;
+	}
+
+	.intro {
+		display: grid;
+		gap: 1rem 3rem;
+	}
+	@media (min-width: 56rem) {
+		.intro {
+			grid-template-columns: 0.9fr 1.1fr;
+			align-items: start;
+		}
+	}
+	.intro :global(.intro__tekst) {
+		font-size: 1.15rem;
+	}
+
+	.punkter__liste,
+	.nyhetsliste {
+		list-style: none;
+		margin-block: 0;
+	}
+	.punkter__liste {
+		padding-block: 0;
+	}
+	.nyhetsliste {
+		padding: 0;
+	}
+
+	.seksjon__hode {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		margin-bottom: 1.5rem;
+	}
+	.seksjon__hode h2 {
+		margin: 0;
+	}
+
+	.oppfordring-ytre {
+		padding-top: 0;
+	}
+	.oppfordring {
+		position: relative;
+		overflow: hidden;
+		background: var(--plomme);
+		color: #fff;
+		border-radius: calc(var(--radius) * 1.5);
+		padding: clamp(2rem, 6vw, 4rem);
+		text-align: center;
+	}
+	.oppfordring::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(-55deg, transparent 0 3rem, rgb(250 63 154 / 0.12) 3rem 3.5rem);
+		pointer-events: none;
+	}
+	.oppfordring > * {
+		position: relative;
+	}
+	.oppfordring h2 {
+		color: var(--gull);
+	}
+	.oppfordring p {
+		max-width: 36rem;
+		margin: 0 auto 1.75rem;
+		font-size: 1.15rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__bilde {
+			transform: none;
+		}
+	}
+</style>

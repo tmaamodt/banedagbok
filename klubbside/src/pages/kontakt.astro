@@ -1,0 +1,16 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../layouts/Base.astro';
+import KontaktInnhold from '../components/islands/KontaktInnhold.astro';
+import { hentInnstillinger, hentKontakt } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const side = (await hentKontakt()).data?.kontakt;
+const innstillinger = (await hentInnstillinger()).data?.innstillinger;
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse}>
+	<TinaIsland name="kontakt" wrapper={islands.kontakt.wrapper} primary>
+		<KontaktInnhold side={side} innstillinger={innstillinger} />
+	</TinaIsland>
+</Base>

@@ -1,0 +1,21 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../../layouts/Base.astro';
+import NyhetInnhold from '../../components/islands/NyhetInnhold.astro';
+import { hentNyhet, listNyheter } from '../../lib/data';
+import { islands } from '../../lib/islands';
+
+export async function getStaticPaths() {
+	const nyheter = await listNyheter();
+	return nyheter.map((n) => ({ params: { slug: n._sys.filename } }));
+}
+
+const slug = String(Astro.params.slug);
+const nyhet = (await hentNyhet(slug)).data?.nyhet;
+---
+
+<Base tittel={nyhet?.tittel} beskrivelse={nyhet?.ingress} bilde={nyhet?.bilde} type="article">
+	<TinaIsland name="nyhet" wrapper={islands.nyhet.wrapper} params={{ slug }} primary>
+		<NyhetInnhold nyhet={nyhet} />
+	</TinaIsland>
+</Base>

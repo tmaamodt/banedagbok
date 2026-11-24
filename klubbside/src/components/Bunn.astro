@@ -1,0 +1,236 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { sanitizeHref } from '@tinacms/astro/sanitize';
+import type { Innstillinger } from '../lib/data';
+import { meny } from '../lib/meny';
+import { telLenke } from '../lib/data';
+import Ikon from './Ikon.astro';
+
+interface Props {
+	innstillinger?: Innstillinger | null;
+}
+
+const { innstillinger } = Astro.props;
+const k = innstillinger?.kontakt;
+const s = innstillinger?.sosiale;
+const aar = new Date().getFullYear();
+---
+
+<footer class="bunn">
+	<svg class="bunn__bolge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+		<path d="M0 48V20C240 0 480 0 720 20s480 20 720 0v28z" fill="currentColor"></path>
+	</svg>
+	<div class="bunn__innhold">
+		<div class="beholder bunn__rutenett">
+			<div class="bunn__klubb">
+				{
+					innstillinger?.logo && (
+						<img src={innstillinger.logo} alt="" width="96" height="96" loading="lazy" class="bunn__logo" />
+					)
+				}
+				<p class="bunn__navn" data-tina-field={innstillinger ? tinaField(innstillinger, 'klubbnavn') : undefined}>
+					{innstillinger?.klubbnavn}
+				</p>
+				{
+					innstillinger?.slagord && (
+						<p class="bunn__slagord" data-tina-field={tinaField(innstillinger, 'slagord')}>
+							{innstillinger.slagord}
+						</p>
+					)
+				}
+			</div>
+
+			<div>
+				<h2 class="bunn__tittel">Kontakt</h2>
+				{
+					k && (
+						<ul class="bunn__liste">
+							{k.epost && (
+								<li data-tina-field={tinaField(k, 'epost')}>
+									<Ikon navn="epost" />
+									<a href={`mailto:${k.epost}`}>{k.epost}</a>
+								</li>
+							)}
+							{k.telefon && (
+								<li data-tina-field={tinaField(k, 'telefon')}>
+									<Ikon navn="telefon" />
+									<a href={telLenke(k.telefon)}>{k.telefon}</a>
+								</li>
+							)}
+							{k.adresse && (
+								<li data-tina-field={tinaField(k, 'adresse')}>
+									<Ikon navn="sted" />
+									<span class="bunn__adresse">{k.adresse}</span>
+								</li>
+							)}
+						</ul>
+					)
+				}
+				{
+					(s?.facebook || s?.instagram) && (
+						<ul class="bunn__sosiale">
+							{s?.facebook && (
+								<li>
+									<a href={sanitizeHref(s.facebook)} data-tina-field={tinaField(s, 'facebook')} rel="noopener">
+										<Ikon navn="facebook" />
+										<span class="sr-only">Facebook</span>
+									</a>
+								</li>
+							)}
+							{s?.instagram && (
+								<li>
+									<a href={sanitizeHref(s.instagram)} data-tina-field={tinaField(s, 'instagram')} rel="noopener">
+										<Ikon navn="instagram" />
+										<span class="sr-only">Instagram</span>
+									</a>
+								</li>
+							)}
+						</ul>
+					)
+				}
+			</div>
+
+			<nav aria-label="Snarveier">
+				<h2 class="bunn__tittel">Snarveier</h2>
+				<ul class="bunn__liste bunn__liste--lenker">
+					{
+						meny.slice(1).map((punkt) => (
+							<li>
+								<a href={punkt.lenke}>{punkt.tittel}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+		<div class="beholder bunn__bunnlinje">
+			<p>
+				© {aar}
+				{innstillinger?.klubbnavn}
+				{k?.orgnr && <span data-tina-field={tinaField(k, 'orgnr')}> · Org.nr. {k.orgnr}</span>}
+			</p>
+			<p><a href="/admin/index.html" class="bunn__admin">Logg inn for redaktører</a></p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.bunn {
+		color: #fff;
+		margin-top: auto;
+	}
+	.bunn__bolge {
+		display: block;
+		width: 100%;
+		height: clamp(1.5rem, 3vw, 3rem);
+		color: var(--plomme);
+		margin-bottom: -1px;
+	}
+	.bunn__innhold {
+		background: var(--plomme);
+		padding-block: 2.5rem 1.5rem;
+	}
+	.bunn__rutenett {
+		display: grid;
+		gap: 2.5rem;
+	}
+	@media (min-width: 48rem) {
+		.bunn__rutenett {
+			grid-template-columns: 1.3fr 1fr 1fr;
+		}
+	}
+	.bunn__logo {
+		width: 5rem;
+		height: 5rem;
+		border-radius: 1rem;
+		margin-bottom: 1rem;
+	}
+	.bunn__navn {
+		font-family: var(--font-tittel);
+		font-weight: 800;
+		text-transform: uppercase;
+		font-size: 1.6rem;
+		line-height: 1.05;
+		margin: 0 0 0.3rem;
+	}
+	.bunn__slagord {
+		color: var(--gull);
+		font-family: var(--font-tittel);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+	.bunn__tittel {
+		font-size: 1.35rem;
+		color: var(--gull);
+		margin-bottom: 0.8rem;
+	}
+	.bunn__liste {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.6rem;
+	}
+	.bunn__liste li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+	}
+	.bunn__liste :global(svg) {
+		flex: none;
+		margin-top: 0.25rem;
+		color: var(--rosa-lys);
+	}
+	.bunn a {
+		color: #fff;
+	}
+	.bunn__liste--lenker a {
+		text-decoration: none;
+		padding-block: 0.15rem;
+	}
+	.bunn__liste--lenker a:hover {
+		text-decoration: underline;
+	}
+	.bunn__adresse {
+		white-space: pre-line;
+	}
+	.bunn__sosiale {
+		list-style: none;
+		display: flex;
+		gap: 0.6rem;
+		padding: 0;
+		margin: 1.25rem 0 0;
+	}
+	.bunn__sosiale a {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.1);
+	}
+	.bunn__sosiale a:hover {
+		background: var(--rosa-mork);
+	}
+	.bunn__bunnlinje {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		margin-top: 2.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid rgb(255 255 255 / 0.15);
+		font-size: 0.9rem;
+		color: rgb(255 255 255 / 0.8);
+	}
+	.bunn__bunnlinje p {
+		margin: 0;
+	}
+	.bunn__admin {
+		color: rgb(255 255 255 / 0.8) !important;
+	}
+	:focus-visible {
+		outline-color: var(--gull);
+	}
+</style>

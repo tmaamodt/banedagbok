@@ -1,0 +1,95 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { formaterDato, isoDato, type Nyhet } from '../../lib/data';
+import Bilde from '../Bilde.astro';
+import RikTekst from '../RikTekst.astro';
+
+interface Props {
+	nyhet?: Nyhet | null;
+}
+const { nyhet } = Astro.props;
+---
+
+{
+	nyhet && (
+		<article class="nyhet">
+			<header class="sidetopp nyhet__topp">
+				<div class="beholder smal">
+					<p class="nyhet__tilbake">
+						<a href="/nyheter">← Alle nyheter</a>
+					</p>
+					<p class="nyhet__dato" data-tina-field={tinaField(nyhet, 'dato')}>
+						<time datetime={isoDato(nyhet.dato)}>{formaterDato(nyhet.dato)}</time>
+					</p>
+					<h1 data-tina-field={tinaField(nyhet, 'tittel')}>{nyhet.tittel}</h1>
+					{nyhet.ingress && (
+						<p class="ingress" data-tina-field={tinaField(nyhet, 'ingress')}>
+							{nyhet.ingress}
+						</p>
+					)}
+				</div>
+			</header>
+			<div class="beholder smal nyhet__kropp">
+				{nyhet.bilde && (
+					<figure class="nyhet__bilde">
+						<Bilde
+							src={nyhet.bilde}
+							alt={nyhet.bildeAlt}
+							bredde={1200}
+							hoyde={750}
+							forhold="16 / 10"
+							lat={false}
+							tinaFelt={tinaField(nyhet, 'bilde')}
+						/>
+					</figure>
+				)}
+				<RikTekst innhold={nyhet.body} tinaFelt={tinaField(nyhet, 'body')} class="nyhet__tekst" />
+				<p class="nyhet__bunn">
+					<a href="/nyheter" class="pil-lenke">Flere nyheter</a>
+				</p>
+			</div>
+		</article>
+	)
+}
+
+<style>
+	.nyhet__topp {
+		padding-bottom: clamp(5rem, 14vw, 8rem);
+	}
+	.nyhet__topp h1 {
+		font-size: clamp(2.25rem, 7.5vw, 3.75rem);
+	}
+	.nyhet__tilbake {
+		margin-bottom: 1.5rem;
+	}
+	.nyhet__tilbake a {
+		color: var(--plomme);
+		font-weight: 700;
+	}
+	.nyhet__dato {
+		font-weight: 700;
+		margin-bottom: 0.5rem;
+	}
+	.nyhet__kropp {
+		padding-bottom: var(--mellomrom);
+	}
+	.nyhet__bilde {
+		margin: calc(clamp(5rem, 14vw, 8rem) * -1 + 1.5rem) 0 2.5rem;
+		position: relative;
+	}
+	.nyhet__bilde :global(.bilde-ramme) {
+		border: 6px solid #fff;
+	}
+	.nyhet__kropp :global(.nyhet__tekst) {
+		font-size: 1.125rem;
+		margin-top: 2.5rem;
+	}
+	.nyhet__bilde + :global(.nyhet__tekst) {
+		margin-top: 0;
+	}
+	.nyhet__bunn {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--kant);
+	}
+</style>
