@@ -94,7 +94,7 @@ const aar = new Date().getFullYear();
 				<h2 class="bunn__tittel">Snarveier</h2>
 				<ul class="bunn__liste bunn__liste--lenker">
 					{
-						meny.slice(1).map((punkt) => (
+						[...meny.slice(1), { tittel: 'Samarbeidspartnere', lenke: '/samarbeidspartnere' }].map((punkt) => (
 							<li>
 								<a href={punkt.lenke}>{punkt.tittel}</a>
 							</li>

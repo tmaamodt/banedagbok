@@ -11,6 +11,8 @@ import ForsideInnhold from '../components/islands/ForsideInnhold.astro';
 import OmKlubbenInnhold from '../components/islands/OmKlubbenInnhold.astro';
 import LagInnhold from '../components/islands/LagInnhold.astro';
 import TreningstiderInnhold from '../components/islands/TreningstiderInnhold.astro';
+import SamarbeidspartnereInnhold from '../components/islands/SamarbeidspartnereInnhold.astro';
+import PartnerBand from '../components/PartnerBand.astro';
 import BliMedInnhold from '../components/islands/BliMedInnhold.astro';
 import NyhetssideTopp from '../components/islands/NyhetssideTopp.astro';
 import KontaktInnhold from '../components/islands/KontaktInnhold.astro';
@@ -24,6 +26,8 @@ import {
 	hentNyhet,
 	hentNyhetsside,
 	hentOmKlubben,
+	hentSamarbeidspartnere,
+	hentSamarbeidspartnereSide,
 	hentTreningstider,
 	listNyheter,
 } from './data';
@@ -70,6 +74,18 @@ export const islands: IslandRegistry = {
 		component: TreningstiderInnhold,
 		wrapper: { tag: 'div' },
 		propsFromData: (data) => ({ side: d(data)?.treningstider }),
+	},
+	samarbeidspartnere: {
+		fetch: () => hentSamarbeidspartnereSide(),
+		component: SamarbeidspartnereInnhold,
+		wrapper: { tag: 'div' },
+		propsFromData: (data) => ({ side: d(data)?.samarbeidspartnere }),
+	},
+	partnerband: {
+		fetch: () => hentSamarbeidspartnere(),
+		component: PartnerBand,
+		wrapper: { tag: 'div' },
+		propsFromData: (data) => ({ side: d(data)?.samarbeidspartnere }),
 	},
 	bliMed: {
 		fetch: () => hentBliMed(),

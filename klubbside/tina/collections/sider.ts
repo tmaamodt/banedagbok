@@ -249,6 +249,75 @@ export const Treningstider: Collection = {
 	],
 };
 
+/* --------------------------- Samarbeidspartnere --------------------------- */
+export const Samarbeidspartnere: Collection = {
+	name: 'samarbeidspartnere',
+	label: 'Samarbeidspartnere',
+	path: 'src/content/samarbeidspartnere',
+	format: 'json',
+	ui: { router: () => '/samarbeidspartnere', ...ingenNyeDokumenter },
+	fields: [
+		seoTittel,
+		seoBeskrivelse,
+		overskrift,
+		ingress,
+		{
+			type: 'object',
+			name: 'partnere',
+			label: 'Samarbeidspartnere',
+			description: 'Dra for å endre rekkefølgen. Rekkefølgen gjelder innenfor hvert nivå.',
+			list: true,
+			ui: {
+				itemProps: (item: { navn?: string; niva?: string }) => ({
+					label: item?.navn ? `${item.navn}${item.niva === 'hoved' ? ' ★' : ''}` : 'Ny samarbeidspartner',
+				}),
+			},
+			fields: [
+				{ type: 'string', name: 'navn', label: 'Navn', required: true },
+				{
+					type: 'string',
+					name: 'niva',
+					label: 'Nivå',
+					description: 'Hovedsamarbeidspartnere vises størst, og kan også vises på alle sider (se under).',
+					options: [
+						{ value: 'hoved', label: 'Hovedsamarbeidspartner' },
+						{ value: 'partner', label: 'Samarbeidspartner' },
+						{ value: 'stotte', label: 'Støttespiller' },
+					],
+				},
+				{
+					type: 'image',
+					name: 'logo',
+					label: 'Logo',
+					description: 'PNG eller SVG, helst med gjennomsiktig eller hvit bakgrunn. Logoen vises på hvit flate.',
+				},
+				{ type: 'string', name: 'nettside', label: 'Nettside', description: 'Full adresse, f.eks. https://www.example.no' },
+				{ type: 'string', name: 'beskrivelse', label: 'Kort tekst (valgfri)', ui: { component: 'textarea' } },
+			],
+		},
+		{
+			type: 'object',
+			name: 'band',
+			label: 'Hovedsamarbeidspartnere på alle sider',
+			fields: [
+				{
+					type: 'string',
+					name: 'plassering',
+					label: 'Plassering',
+					options: [
+						{ value: 'nederst', label: 'Nederst, over bunnen av siden' },
+						{ value: 'overst', label: 'Øverst, rett under menyen' },
+						{ value: 'skjul', label: 'Ikke vis' },
+					],
+				},
+				{ type: 'string', name: 'tittel', label: 'Overskrift', description: 'F.eks. «Takk til våre hovedsamarbeidspartnere»' },
+			],
+		},
+		brodtekst('bliPartner', 'Bli samarbeidspartner (tekst)'),
+		{ type: 'string', name: 'knappTekst', label: 'Tekst på knapp (går til «Kontakt»)' },
+	],
+};
+
 /* -------------------------------- Bli med -------------------------------- */
 export const BliMed: Collection = {
 	name: 'bliMed',

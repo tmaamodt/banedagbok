@@ -35,6 +35,7 @@ Vil du til en annen side, bruker du menyen på nettsiden til høyre som vanlig. 
 | **Nyheter** | Alle nyhetssakene |
 | **Nyheter – forsiden av nyhetene** | Overskrift og ingress på nyhetssiden |
 | **Kontakt** | Overskrift, ingress og kontaktpersoner |
+| **Samarbeidspartnere** | Alle partnere med navn, nivå, logo, nettside og kort tekst, stripen med hovedsamarbeidspartnere og teksten «Bli samarbeidspartner» |
 | **Klubbinfo og kontakt** | Klubbnavn, slagord, logo, e-post, telefon, adresse, kartlenke, org.nr. og sosiale medier. Dette vises i bunnen av alle sider og på kontaktsiden. |
 
 Menyen, fargene og rekkefølgen på seksjonene er låst, så designet holder seg likt.
@@ -53,6 +54,17 @@ direkte, så endringer der synes på klubbsiden med en gang.
 
 I Tina kan du endre teksten på siden og adressen til banedagboken. Vises ikke banedagboken riktig, slår du
 av **«Vis banedagboken direkte på siden»**. Da står bare teksten og knappen til banedagboken igjen.
+
+## Samarbeidspartnere
+
+1. Gå til **Samarbeidspartnere** og klikk **+** ved **Samarbeidspartnere** for å legge til en ny.
+2. Fyll ut **navn**, **nivå**, **logo** og **nettside**. Logoen vises på hvit flate, så bruk en versjon med
+   hvit eller gjennomsiktig bakgrunn. Uten logo vises navnet i stedet.
+3. **Nivå** bestemmer hvor stor partneren vises: hovedsamarbeidspartnere størst øverst, så
+   samarbeidspartnere, og støttespillere minst nederst. Dra i lista for å endre rekkefølgen.
+4. Under **Hovedsamarbeidspartnere på alle sider** velger du om de største skal vises **øverst** (rett under
+   menyen) eller **nederst** (over bunnen) på alle sider, eller **ikke vises**. Endringen synes på alle sider
+   når den er lagret.
 
 ## Skriv en nyhet
 

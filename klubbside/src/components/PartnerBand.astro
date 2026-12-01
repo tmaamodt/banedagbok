@@ -1,0 +1,76 @@
+---
+/** Stripe med hovedsamarbeidspartnere, vist øverst eller nederst på alle sider. */
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Samarbeidspartnere } from '../lib/data';
+import PartnerLogo from './PartnerLogo.astro';
+
+interface Props {
+	side?: Samarbeidspartnere | null;
+}
+const { side } = Astro.props;
+const hoved = (side?.partnere ?? []).filter((p) => p && p.niva === 'hoved') as NonNullable<
+	NonNullable<Samarbeidspartnere['partnere']>[number]
+>[];
+const vis = side && side.band?.plassering !== 'skjul' && hoved.length > 0;
+---
+
+{
+	vis && (
+		<aside class="partnerband" aria-labelledby="partnerband-tittel">
+			<div class="beholder partnerband__innhold">
+				<div class="partnerband__hode">
+					<h2 id="partnerband-tittel" data-tina-field={side.band ? tinaField(side.band, 'tittel') : undefined}>
+						{side.band?.tittel || 'Våre hovedsamarbeidspartnere'}
+					</h2>
+					<a href="/samarbeidspartnere" class="pil-lenke">
+						Alle samarbeidspartnere
+					</a>
+				</div>
+				<ul class="partnerband__liste" data-tina-field={tinaField(side, 'partnere')}>
+					{hoved.map((p) => (
+						<li>
+							<PartnerLogo navn={p.navn} logo={p.logo} nettside={p.nettside} storrelse="liten" tinaFelt={tinaField(p, 'logo')} />
+						</li>
+					))}
+				</ul>
+			</div>
+		</aside>
+	)
+}
+
+<style>
+	.partnerband {
+		background: var(--marine);
+		border-block: 1px solid var(--kant);
+		padding-block: 1.75rem;
+	}
+	.partnerband__innhold {
+		display: grid;
+		gap: 1rem;
+	}
+	.partnerband__hode {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+	}
+	.partnerband h2 {
+		margin: 0;
+		font-size: 1.35rem;
+		color: var(--gull);
+	}
+	.partnerband__liste {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 0.75rem;
+	}
+	@media (min-width: 56rem) {
+		.partnerband__liste {
+			grid-template-columns: repeat(auto-fit, minmax(12rem, 16rem));
+		}
+	}
+</style>

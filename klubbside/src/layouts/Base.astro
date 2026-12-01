@@ -3,7 +3,8 @@ import '../styles/global.css';
 import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import Topp from '../components/Topp.astro';
 import Bunn from '../components/Bunn.astro';
-import { hentInnstillinger } from '../lib/data';
+import PartnerBand from '../components/PartnerBand.astro';
+import { hentInnstillinger, hentSamarbeidspartnere } from '../lib/data';
 import { islands } from '../lib/islands';
 
 interface Props {
@@ -11,11 +12,15 @@ interface Props {
 	beskrivelse?: string | null;
 	bilde?: string | null;
 	type?: 'website' | 'article';
+	/** Skjul stripen med hovedsamarbeidspartnere (brukes på selve partnersiden). */
+	visPartnerband?: boolean;
 }
 
 const innstillinger = (await hentInnstillinger()).data?.innstillinger ?? null;
 const klubbnavn = innstillinger?.klubbnavn ?? 'Aurskog-Høland Jentefotball';
-const { tittel, beskrivelse, bilde, type = 'website' } = Astro.props;
+const { tittel, beskrivelse, bilde, type = 'website', visPartnerband = true } = Astro.props;
+const partnere = visPartnerband ? ((await hentSamarbeidspartnere()).data?.samarbeidspartnere ?? null) : null;
+const bandPlassering = partnere?.band?.plassering ?? 'nederst';
 
 const sti = Astro.url.pathname.replace(/\/$/, '') || '/';
 const fullTittel = !tittel || tittel === klubbnavn ? klubbnavn : `${tittel} – ${klubbnavn}`;
@@ -50,9 +55,23 @@ const delingsbilde = new URL(bilde || '/delingsbilde.jpg', Astro.site);
 		<TinaIsland name="topp" wrapper={islands.topp.wrapper} params={{ sti }}>
 			<Topp innstillinger={innstillinger} sti={sti} />
 		</TinaIsland>
+		{
+			partnere && bandPlassering === 'overst' && (
+				<TinaIsland name="partnerband" wrapper={islands.partnerband.wrapper}>
+					<PartnerBand side={partnere} />
+				</TinaIsland>
+			)
+		}
 		<main id="innhold" tabindex="-1">
 			<slot />
 		</main>
+		{
+			partnere && bandPlassering === 'nederst' && (
+				<TinaIsland name="partnerband" wrapper={islands.partnerband.wrapper}>
+					<PartnerBand side={partnere} />
+				</TinaIsland>
+			)
+		}
 		<TinaIsland name="bunn" wrapper={islands.bunn.wrapper}>
 			<Bunn innstillinger={innstillinger} />
 		</TinaIsland>

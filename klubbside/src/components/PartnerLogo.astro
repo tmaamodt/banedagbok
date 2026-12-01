@@ -1,0 +1,79 @@
+---
+/** Logo (eller navn hvis logo mangler) på hvit flate, med lenke til partnerens nettside. */
+import { sanitizeHref, sanitizeImageSrc } from '@tinacms/astro/sanitize';
+interface Props {
+	navn: string;
+	logo?: string | null;
+	nettside?: string | null;
+	storrelse?: 'stor' | 'middels' | 'liten';
+	tinaFelt?: string;
+}
+const { navn, logo, nettside, storrelse = 'middels', tinaFelt } = Astro.props;
+const href = nettside ? sanitizeHref(nettside) : '';
+const Tag = href && href !== '#' ? 'a' : 'div';
+---
+
+<Tag
+	class:list={['partnerlogo', `partnerlogo--${storrelse}`]}
+	href={Tag === 'a' ? href : undefined}
+	rel={Tag === 'a' ? 'noopener' : undefined}
+	data-tina-field={tinaFelt}
+>
+	{
+		logo ? (
+			<img src={sanitizeImageSrc(logo)} alt={navn} loading="lazy" decoding="async" />
+		) : (
+			<span class="partnerlogo__navn">{navn}</span>
+		)
+	}
+</Tag>
+
+<style>
+	.partnerlogo {
+		display: grid;
+		place-items: center;
+		background: #fff;
+		color: #101334;
+		border-radius: var(--radius-liten);
+		padding: 1rem 1.25rem;
+		text-decoration: none;
+		border: 2px solid transparent;
+		transition: border-color 0.15s ease, transform 0.15s ease;
+	}
+	a.partnerlogo:hover {
+		border-color: var(--rosa);
+		transform: translateY(-2px);
+	}
+	.partnerlogo img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	.partnerlogo--stor {
+		height: 9rem;
+	}
+	.partnerlogo--middels {
+		height: 6.5rem;
+	}
+	.partnerlogo--liten {
+		height: 4.5rem;
+		padding: 0.6rem 1rem;
+	}
+	.partnerlogo__navn {
+		font-family: var(--font-tittel);
+		font-weight: 800;
+		text-transform: uppercase;
+		font-size: 1.5rem;
+		line-height: 1.05;
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+	.partnerlogo--liten .partnerlogo__navn {
+		font-size: 1.15rem;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		a.partnerlogo:hover {
+			transform: none;
+		}
+	}
+</style>

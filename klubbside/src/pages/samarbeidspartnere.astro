@@ -1,0 +1,15 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../layouts/Base.astro';
+import SamarbeidspartnereInnhold from '../components/islands/SamarbeidspartnereInnhold.astro';
+import { hentSamarbeidspartnereSide } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const side = (await hentSamarbeidspartnereSide()).data?.samarbeidspartnere;
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse} visPartnerband={false}>
+	<TinaIsland name="samarbeidspartnere" wrapper={islands.samarbeidspartnere.wrapper} primary>
+		<SamarbeidspartnereInnhold side={side} />
+	</TinaIsland>
+</Base>

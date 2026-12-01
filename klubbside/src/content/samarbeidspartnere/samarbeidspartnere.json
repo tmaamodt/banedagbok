@@ -1,0 +1,35 @@
+{
+  "seoTittel": "Samarbeidspartnere",
+  "seoBeskrivelse": "",
+  "overskrift": "Samarbeidspartnere",
+  "ingress": "Takk til alle som støtter Aurskog-Høland Jentefotball. Med dere på laget kan vi gi enda flere jenter et godt fotballtilbud.",
+  "partnere": [
+    {
+      "navn": "abanken.no",
+      "niva": "hoved",
+      "logo": "",
+      "nettside": "https://www.abanken.no/",
+      "beskrivelse": ""
+    },
+    {
+      "navn": "hsbank.no",
+      "niva": "hoved",
+      "logo": "",
+      "nettside": "https://www.hsbank.no/",
+      "beskrivelse": ""
+    },
+    {
+      "navn": "wepe.no",
+      "niva": "hoved",
+      "logo": "",
+      "nettside": "https://wepe.no/",
+      "beskrivelse": ""
+    }
+  ],
+  "band": {
+    "plassering": "nederst",
+    "tittel": "Takk til våre hovedsamarbeidspartnere"
+  },
+  "bliPartner": "## Bli samarbeidspartner\n\nVil bedriften din støtte jentefotballen i Aurskog-Høland? Vi er en ny klubb med fire lag og mange engasjerte spillere, trenere og foreldre. Ta kontakt, så finner vi en avtale som passer.",
+  "knappTekst": "Ta kontakt"
+}

@@ -1,0 +1,122 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { Samarbeidspartnere } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+import RikTekst from '../RikTekst.astro';
+import PartnerLogo from '../PartnerLogo.astro';
+
+interface Props {
+	side?: Samarbeidspartnere | null;
+}
+const { side } = Astro.props;
+type Partner = NonNullable<NonNullable<Samarbeidspartnere['partnere']>[number]>;
+const alle = (side?.partnere ?? []).filter((p): p is Partner => p !== null);
+const grupper = [
+	{ niva: 'hoved', tittel: 'Hovedsamarbeidspartnere', storrelse: 'stor' as const },
+	{ niva: 'partner', tittel: 'Samarbeidspartnere', storrelse: 'middels' as const },
+	{ niva: 'stotte', tittel: 'Støttespillere', storrelse: 'liten' as const },
+]
+	.map((g) => ({ ...g, partnere: alle.filter((p) => (p.niva ?? 'partner') === g.niva) }))
+	.filter((g) => g.partnere.length > 0);
+---
+
+{
+	side && (
+		<>
+			<Sidetopp
+				overskrift={side.overskrift}
+				ingress={side.ingress}
+				overskriftFelt={tinaField(side, 'overskrift')}
+				ingressFelt={tinaField(side, 'ingress')}
+			/>
+
+			<div data-tina-field={tinaField(side, 'partnere')}>
+				{grupper.map((g, i) => (
+					<section class:list={['seksjon', { 'seksjon--tonet': i % 2 === 1 }]} aria-labelledby={`gruppe-${g.niva}`}>
+						<div class="beholder">
+							<h2 id={`gruppe-${g.niva}`}>{g.tittel}</h2>
+							<ul class:list={['partnere', `partnere--${g.niva}`]}>
+								{g.partnere.map((p) => (
+									<li class="partner">
+										<PartnerLogo
+											navn={p.navn}
+											logo={p.logo}
+											nettside={p.nettside}
+											storrelse={g.storrelse}
+											tinaFelt={tinaField(p, 'logo')}
+										/>
+										{g.niva !== 'stotte' && (
+											<div class="partner__tekst">
+												{p.logo ? (
+													<h3 data-tina-field={tinaField(p, 'navn')}>{p.navn}</h3>
+												) : (
+													<h3 class="sr-only">{p.navn}</h3>
+												)}
+												{p.beskrivelse && <p data-tina-field={tinaField(p, 'beskrivelse')}>{p.beskrivelse}</p>}
+											</div>
+										)}
+									</li>
+								))}
+							</ul>
+						</div>
+					</section>
+				))}
+			</div>
+
+			<section class="seksjon" aria-label="Bli samarbeidspartner">
+				<div class="beholder">
+					<div class="bli-partner">
+						<RikTekst innhold={side.bliPartner} tinaFelt={tinaField(side, 'bliPartner')} />
+						{side.knappTekst && (
+							<a href="/kontakt" class="knapp knapp--primar" data-tina-field={tinaField(side, 'knappTekst')}>
+								{side.knappTekst}
+							</a>
+						)}
+					</div>
+				</div>
+			</section>
+		</>
+	)
+}
+
+<style>
+	.partnere {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+		display: grid;
+		gap: 1.25rem;
+	}
+	.partnere--hoved {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	}
+	.partnere--partner {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	}
+	.partnere--stotte {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+		gap: 0.75rem;
+	}
+	.partner {
+		display: grid;
+		gap: 0.9rem;
+		align-content: start;
+	}
+	.partner__tekst h3 {
+		font-size: 1.35rem;
+		margin: 0 0 0.25rem;
+	}
+	.partner__tekst p {
+		margin: 0;
+		color: var(--tekst-dempet);
+	}
+	.bli-partner {
+		display: grid;
+		gap: 1.25rem;
+		justify-items: start;
+		background: var(--rosa-blek);
+		border: 2px solid var(--rosa);
+		border-radius: calc(var(--radius) * 1.5);
+		padding: clamp(1.5rem, 5vw, 3rem);
+	}
+</style>

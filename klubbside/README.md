@@ -4,7 +4,7 @@ Klubbens nettside, laget med [Astro](https://astro.build) og [TinaCMS](https://t
 Sidene bygges til statisk HTML og ligger på [Netlify](https://www.netlify.com). Innloggede redaktører
 kan endre tekst og bilder ved å klikke direkte på siden.
 
-- **Sider:** Forside, Om klubben, Lag, Treningstider (banedagboken bygd inn), Bli med, Nyheter (liste og enkeltsaker), Kontakt
+- **Sider:** Forside, Om klubben, Lag, Treningstider (banedagboken bygd inn), Bli med, Nyheter (liste og enkeltsaker), Kontakt, Samarbeidspartnere
 - **Redigerbart:** overskrifter, ingresser, brødtekst, bilder (med alt-tekst), lag med kontaktpersoner, lenke til banedagboken, kontaktinfo og nyheter
 - **Låst:** meny, rekkefølge på seksjoner, farger og layout. Redaktører fyller bare ut faste felt, så de kan ikke ødelegge designet.
 - **Universell utforming:** fargene oppfyller WCAG 2.1 AA, med «hopp til innhold»-lenke, synlig fokus,
@@ -132,6 +132,7 @@ fylles inn eller kontrolleres i Tina før siden lanseres:
 - Adressen til banedagboken under **Treningstider**, hvis den ikke er `https://tmaamodt.github.io/banedagbok/`
 - Lenke til påmeldings- eller interesseskjema under **Bli med** (tom lenke går til kontaktsiden)
 - Datoene på de to nyhetene
+- Riktige navn og logoer for samarbeidspartnerne (nå står nettadressene som midlertidige navn), og hvilket nivå hver av dem har
 
 ## Treningstider og banedagboken
 
