@@ -132,7 +132,7 @@ fylles inn eller kontrolleres i Tina før siden lanseres:
 - Adressen til banedagboken under **Treningstider**, hvis den ikke er `https://tmaamodt.github.io/banedagbok/`
 - Lenke til påmeldings- eller interesseskjema under **Bli med** (tom lenke går til kontaktsiden)
 - Datoene på de to nyhetene
-- Riktige navn og logoer for samarbeidspartnerne (nå står nettadressene som midlertidige navn), og hvilket nivå hver av dem har
+- Logoer for samarbeidspartnerne (last opp under **Samarbeidspartnere** i Tina), og hvilket nivå hver av dem har
 
 ## Treningstider og banedagboken
 

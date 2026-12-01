@@ -35,7 +35,7 @@ Vil du til en annen side, bruker du menyen på nettsiden til høyre som vanlig. 
 | **Nyheter** | Alle nyhetssakene |
 | **Nyheter – forsiden av nyhetene** | Overskrift og ingress på nyhetssiden |
 | **Kontakt** | Overskrift, ingress og kontaktpersoner |
-| **Samarbeidspartnere** | Alle partnere med navn, nivå, logo, nettside og kort tekst, stripen med hovedsamarbeidspartnere og teksten «Bli samarbeidspartner» |
+| **Samarbeidspartnere** | Alle partnere med logo, lenke, firmanavn og nivå, stripen med hovedsamarbeidspartnere og teksten «Bli samarbeidspartner» |
 | **Klubbinfo og kontakt** | Klubbnavn, slagord, logo, e-post, telefon, adresse, kartlenke, org.nr. og sosiale medier. Dette vises i bunnen av alle sider og på kontaktsiden. |
 
 Menyen, fargene og rekkefølgen på seksjonene er låst, så designet holder seg likt.
@@ -58,8 +58,9 @@ av **«Vis banedagboken direkte på siden»**. Da står bare teksten og knappen 
 ## Samarbeidspartnere
 
 1. Gå til **Samarbeidspartnere** og klikk **+** ved **Samarbeidspartnere** for å legge til en ny.
-2. Fyll ut **navn**, **nivå**, **logo** og **nettside**. Logoen vises på hvit flate, så bruk en versjon med
-   hvit eller gjennomsiktig bakgrunn. Uten logo vises navnet i stedet.
+2. Velg **logo** og fyll ut **lenke** (nettsiden logoen skal gå til). Bruk en logo med hvit eller gjennomsiktig
+   bakgrunn, siden den vises på hvit flate. Skriv også **firmanavnet**: det vises ikke, men leses opp for
+   skjermlesere, og står i stedet for logoen hvis logo mangler.
 3. **Nivå** bestemmer hvor stor partneren vises: hovedsamarbeidspartnere størst øverst, så
    samarbeidspartnere, og støttespillere minst nederst. Dra i lista for å endre rekkefølgen.
 4. Under **Hovedsamarbeidspartnere på alle sider** velger du om de største skal vises **øverst** (rett under

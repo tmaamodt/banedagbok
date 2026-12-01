@@ -273,7 +273,25 @@ export const Samarbeidspartnere: Collection = {
 				}),
 			},
 			fields: [
-				{ type: 'string', name: 'navn', label: 'Navn', required: true },
+				{
+					type: 'image',
+					name: 'logo',
+					label: 'Logo',
+					description: 'PNG eller SVG, helst med gjennomsiktig eller hvit bakgrunn. Logoen vises på hvit flate.',
+				},
+				{
+					type: 'string',
+					name: 'nettside',
+					label: 'Lenke',
+					description: 'Hvor logoen lenker til, f.eks. https://www.example.no',
+				},
+				{
+					type: 'string',
+					name: 'navn',
+					label: 'Firmanavn',
+					required: true,
+					description: 'Vises ikke på siden, men leses opp for skjermlesere. Vises i stedet for logoen hvis logo mangler.',
+				},
 				{
 					type: 'string',
 					name: 'niva',
@@ -285,14 +303,6 @@ export const Samarbeidspartnere: Collection = {
 						{ value: 'stotte', label: 'Støttespiller' },
 					],
 				},
-				{
-					type: 'image',
-					name: 'logo',
-					label: 'Logo',
-					description: 'PNG eller SVG, helst med gjennomsiktig eller hvit bakgrunn. Logoen vises på hvit flate.',
-				},
-				{ type: 'string', name: 'nettside', label: 'Nettside', description: 'Full adresse, f.eks. https://www.example.no' },
-				{ type: 'string', name: 'beskrivelse', label: 'Kort tekst (valgfri)', ui: { component: 'textarea' } },
 			],
 		},
 		{

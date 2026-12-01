@@ -45,16 +45,6 @@ const grupper = [
 											storrelse={g.storrelse}
 											tinaFelt={tinaField(p, 'logo')}
 										/>
-										{g.niva !== 'stotte' && (
-											<div class="partner__tekst">
-												{p.logo ? (
-													<h3 data-tina-field={tinaField(p, 'navn')}>{p.navn}</h3>
-												) : (
-													<h3 class="sr-only">{p.navn}</h3>
-												)}
-												{p.beskrivelse && <p data-tina-field={tinaField(p, 'beskrivelse')}>{p.beskrivelse}</p>}
-											</div>
-										)}
 									</li>
 								))}
 							</ul>
@@ -101,14 +91,6 @@ const grupper = [
 		display: grid;
 		gap: 0.9rem;
 		align-content: start;
-	}
-	.partner__tekst h3 {
-		font-size: 1.35rem;
-		margin: 0 0 0.25rem;
-	}
-	.partner__tekst p {
-		margin: 0;
-		color: var(--tekst-dempet);
 	}
 	.bli-partner {
 		display: grid;

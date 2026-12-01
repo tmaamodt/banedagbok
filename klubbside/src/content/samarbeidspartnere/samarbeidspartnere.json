@@ -5,25 +5,22 @@
   "ingress": "Takk til alle som støtter Aurskog-Høland Jentefotball. Med dere på laget kan vi gi enda flere jenter et godt fotballtilbud.",
   "partnere": [
     {
-      "navn": "abanken.no",
+      "navn": "Aurskog Sparebank",
       "niva": "hoved",
       "logo": "",
-      "nettside": "https://www.abanken.no/",
-      "beskrivelse": ""
+      "nettside": "https://www.abanken.no/"
     },
     {
-      "navn": "hsbank.no",
+      "navn": "Høland og Setskog Sparebank",
       "niva": "hoved",
       "logo": "",
-      "nettside": "https://www.hsbank.no/",
-      "beskrivelse": ""
+      "nettside": "https://www.hsbank.no/"
     },
     {
-      "navn": "wepe.no",
+      "navn": "Wepe",
       "niva": "hoved",
       "logo": "",
-      "nettside": "https://wepe.no/",
-      "beskrivelse": ""
+      "nettside": "https://wepe.no/"
     }
   ],
   "band": {
