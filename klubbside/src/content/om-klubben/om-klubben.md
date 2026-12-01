@@ -22,7 +22,7 @@ verdier:
 
 ## Hvem er vi?
 
-Aurskog-Høland Jentefotball springer ut fra AFSK/BSF, Høland og Setskog.
+Aurskog-Høland Jentefotball springer ut fra AFSK, BSF/HIUL og Setskog IF.
 Målet er å samle jente- og kvinnefotballen i bygda i én felles klubb, og
 bygge en sterk organisasjon over tid.
 

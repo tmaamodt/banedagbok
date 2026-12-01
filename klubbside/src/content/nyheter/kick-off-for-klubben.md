@@ -16,7 +16,7 @@ store frammøtet.
 
 ## Én klubb for jentefotballen
 
-Aurskog-Høland Jentefotball springer ut fra AFSK/BSF, Høland og Setskog, og
+Aurskog-Høland Jentefotball springer ut fra AFSK, BSF/HIUL og Setskog IF, og
 samler jente- og kvinnefotballen i bygda i én felles klubb. Klubben er en
 etterfølger av Aurskog/Høland Fotballklubb, med nytt navn og ny
 formålsparagraf.
