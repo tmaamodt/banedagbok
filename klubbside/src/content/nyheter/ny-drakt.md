@@ -1,21 +1,24 @@
 ---
 tittel: Slik blir den nye drakten
-dato: 2026-03-02T12:00:00.000Z
+dato: 2026-12-01T11:00:00.000Z
 ingress: >-
-  Mørkeblå og rosa, med klubblogoen på brystet. Nå kan du bestille drakt til
-  sesongen.
+  Mørkeblå og rosa, med klubblogoen på brystet. Drakten ble presentert på
+  informasjonsmøtet – og den vant avstemningen klart.
 bilde: /bilder/drakt.jpg
 bildeAlt: >-
   Mørkeblå drakt med rosa krage, rosa ermekanter og rosa striper på skuldrene.
   Mørkeblå shorts med rosa striper på sidene. Klubblogoen er på trøya og shortsen.
 ---
 
-Drakten er mørkeblå med rosa detaljer: krage, ermekanter, striper på skuldrene
-og striper langs shortsen. Klubblogoen sitter på brystet og på shortsen.
+Kampdrakten er mørkeblå med rosa detaljer: krage, ermekanter, striper på
+skuldrene og striper langs shortsen. Klubblogoen sitter på brystet og på
+shortsen.
+
+– Vi hadde avstemning over flere alternativer, men denne fikk klart flest
+stemmer, fortalte Tina Vestreng da drakten ble presentert.
 
 ## Treningsdress
 
 Treningsdressen blir sort med rosa striper.
 
-Bestilling skjer gjennom lagets kontaktperson. Drakten er inkludert i
-treningsavgiften for nye spillere det første året.
+Informasjon om bestilling kommer.

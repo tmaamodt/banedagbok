@@ -3,29 +3,29 @@
   "seoBeskrivelse": "",
   "hero": {
     "merkelapp": "Ny klubb · Est. 2026",
-    "overskrift": "Fotball for jenter – på jentenes premisser",
-    "ingress": "Vi er en helt ny klubb i Aurskog-Høland. Her får alle jenter spille, lære og ha det gøy sammen – uansett nivå.",
+    "overskrift": "Mer enn fotball",
+    "ingress": "Aurskog-Høland Jentefotball er den nye felles klubben for jente- og kvinnefotballen i bygda. Her er det plass til alle – enten du har store ambisjoner, bare vil ha det gøy, eller vil bidra utenfor banen.",
     "bilde": "/bilder/drakt.jpg",
     "bildeAlt": "Klubbens mørkeblå drakt med rosa krage, ermekanter og striper, og klubblogoen på brystet og shortsen.",
-    "knappTekst": "Bli med på trening",
-    "knapp2Tekst": "Se treningstider"
+    "knappTekst": "Bli med",
+    "knapp2Tekst": "Se lagene våre"
   },
   "intro": {
-    "overskrift": "Dagens jenter – fremtidens jenter",
-    "tekst": "Aurskog-Høland Jentefotball ble startet i 2026 av foreldre, trenere og spillere som ville gi jentene i kommunen et eget fotballmiljø. Vi vil at flere jenter skal oppdage gleden ved fotball – og fortsette med den."
+    "overskrift": "Én klubb for jentefotballen i bygda",
+    "tekst": "Klubben springer ut fra AFSK/BSF, Høland og Setskog, og samler jente- og kvinnefotballen i Aurskog-Høland i én felles klubb.\n\nPå kick off-møtet i Kulturarena Aurskog-Høland strømmet folk på for å høre om planene. Nå starter jobben med å bygge en sterk klubb – og den gjør vi sammen."
   },
   "punkter": [
     {
+      "tittel": "Ett fellesskap",
+      "tekst": "Spillere, trenere, foreldre og frivillige fra hele kommunen – samlet i én klubb."
+    },
+    {
       "tittel": "Plass til alle",
-      "tekst": "Du trenger ikke å ha spilt før. Vi tilpasser treningene slik at alle får mestring."
+      "tekst": "Fra de som har store ambisjoner til de som bare vil ha det moro med fotballen. Alle er velkomne."
     },
     {
-      "tittel": "Trygge trenere",
-      "tekst": "Alle trenere har politiattest og går på trenerkurs i regi av NFF."
-    },
-    {
-      "tittel": "Venner for livet",
-      "tekst": "Fotball er mer enn mål og poeng. Hos oss er laget en gjeng."
+      "tittel": "Mer enn fotball",
+      "tekst": "Hos oss handler det om vennskap, mestring og et miljø du har lyst til å være en del av – også utenfor banen."
     }
   ],
   "nyheter": {
@@ -33,8 +33,8 @@
     "lenkeTekst": "Alle nyheter"
   },
   "oppfordring": {
-    "overskrift": "Klar for å prøve?",
-    "tekst": "De to første treningene er gratis. Ta med drikkeflaske, joggesko eller fotballsko – og godt humør!",
+    "overskrift": "Vi trenger deg!",
+    "tekst": "Klubben er i etableringsfasen, og vi trenger mange frivillige – trenere, lagledere og folk som vil bidra på andre måter. Ta kontakt!",
     "knappTekst": "Slik blir du med"
   }
 }

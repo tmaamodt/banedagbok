@@ -3,32 +3,48 @@ seoTittel: Bli med
 seoBeskrivelse: ''
 overskrift: Bli med!
 ingress: >-
-  Har du lyst til å spille fotball? Hos oss er alle jenter velkomne – enten du
-  har spilt før eller aldri har sparket til en ball.
+  Hos oss er det plass til alle – som spiller, trener, lagleder eller
+  frivillig. Enten du er ny i fotball, vil gjøre comeback eller bare vil være en
+  del av fellesskapet.
 bilde: ''
 bildeAlt: ''
 stegOverskrift: Slik blir du med
 steg:
   - tittel: Finn laget ditt
-    tekst: Se lag og treningstider og finn gruppen som passer alderen din.
-  - tittel: Prøv to treninger gratis
-    tekst: Bare møt opp. Ta med drikkeflaske og klær etter været.
-  - tittel: Meld deg inn
-    tekst: Liker du det? Fyll ut innmeldingsskjemaet, så får du beskjed om kontingent og lagets gruppe.
+    tekst: I debutsesongen har vi J13, J15, J17 og kvinner senior.
+  - tittel: Meld interesse
+    tekst: Ta kontakt med oss, så får du beskjed når treningene starter.
+  - tittel: Bli frivillig
+    tekst: >-
+      Vi trenger mange voksne som vil hjelpe til – som trener, lagleder eller
+      på andre måter.
 paamelding:
-  tekst: Meld deg inn
+  tekst: Meld interesse
   lenke: ''
 faqOverskrift: Spørsmål og svar
 faq:
+  - sporsmal: Hvilke lag har dere?
+    svar: >-
+      I debutsesongen stiller klubben med fire lag: J13, J15, J17 og kvinner
+      senior.
+  - sporsmal: Når starter treningene?
+    svar: >-
+      Vi jobber med å få på plass trenere og treningstider. Følg med under Lag
+      og treningstider og Nyheter.
+  - sporsmal: Jeg har lagt opp. Kan jeg gjøre comeback?
+    svar: Ja, absolutt! Mange har allerede sagt at de finner fram fotballskoene igjen.
+  - sporsmal: Må jeg spille for å være med?
+    svar: >-
+      Nei. Du kan også bidra i klubben på andre måter og være en del av miljøet
+      og fellesskapet.
   - sporsmal: Hva koster det?
-    svar: Medlemskontingent og treningsavgift fastsettes på årsmøtet. Ingen skal måtte slutte på grunn av økonomi – ta kontakt, så finner vi en løsning.
-  - sporsmal: Trenger jeg fotballsko?
-    svar: Ikke i starten. Joggesko holder fint de første gangene.
-  - sporsmal: Kan foreldre være med?
-    svar: Ja! Vi trenger alltid flere voksne som vil hjelpe til som trener, lagleder eller på dugnad.
+    svar: >-
+      Kontingent og treningsavgift er ikke fastsatt ennå. Vi er i
+      etableringsfasen og legger det ut her så snart det er klart.
 ---
 
-## Praktisk informasjon
+## Vi trenger frivillige
 
-Alle spillere må være medlem av klubben for å være forsikret gjennom
-Norges Fotballforbund. Medlemskapet gjelder for ett kalenderår.
+Klubben er ny, og vi er avhengige av at mange bidrar. Nå er den viktigste
+jobben å få på plass trenere til de fire lagene. Kan du tenke deg å være
+trener, lagleder eller hjelpe til med noe annet? [Ta kontakt](/kontakt)!

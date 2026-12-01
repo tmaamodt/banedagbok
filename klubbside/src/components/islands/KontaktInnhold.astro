@@ -41,7 +41,7 @@ const personer = (side?.personer ?? []).filter((p) => p !== null);
 											{p.rolle}
 										</p>
 									)}
-									<ul class="person__kontakt">
+									{(p.epost || p.telefon) && <ul class="person__kontakt">
 										{p.epost && (
 											<li data-tina-field={tinaField(p, 'epost')}>
 												<Ikon navn="epost" storrelse={18} />
@@ -60,7 +60,7 @@ const personer = (side?.personer ?? []).filter((p) => p !== null);
 												</a>
 											</li>
 										)}
-									</ul>
+									</ul>}
 								</li>
 							))}
 						</ul>

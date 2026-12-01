@@ -122,13 +122,15 @@ repo publiseres fortsatt med GitHub Pages og påvirkes ikke.
 
 ## Før lansering: bytt ut eksempelinnhold
 
-Innholdet som ligger der nå er eksempler. Dette **må** endres i Tina før siden lanseres:
+Teksten bygger på klubbens slagord og omtalen av kick off-møtet i lokalavisen. Dette **må** fortsatt
+fylles inn eller kontrolleres i Tina før siden lanseres:
 
-- Kontaktinfo under **Klubbinfo og kontakt**: e-post, telefon, adresse, organisasjonsnummer og lenker til sosiale medier
-- Navn på trenere og kontaktpersoner («Navn Navnesen»)
-- Treningstider, steder og årskull
-- Lenke til påmeldingsskjema under **Bli med**
-- De to eksempelnyhetene
+- Kontaktinfo under **Klubbinfo og kontakt**: e-post, telefon, adresse, organisasjonsnummer og lenker til
+  sosiale medier. Det som står der nå, er eksempler.
+- E-post og telefon til interimsstyret under **Kontakt** (feltene er tomme og vises ikke før de fylles ut)
+- Trenere, kontaktpersoner og treningstider for J13, J15, J17 og kvinner senior
+- Lenke til påmeldings- eller interesseskjema under **Bli med** (tom lenke går til kontaktsiden)
+- Datoene på de to nyhetene
 
 ## Vanlige endringer for utviklere
 
