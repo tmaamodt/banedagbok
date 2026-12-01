@@ -4,8 +4,8 @@ Klubbens nettside, laget med [Astro](https://astro.build) og [TinaCMS](https://t
 Sidene bygges til statisk HTML og ligger på [Netlify](https://www.netlify.com). Innloggede redaktører
 kan endre tekst og bilder ved å klikke direkte på siden.
 
-- **Sider:** Forside, Om klubben, Lag og treningstider, Bli med, Nyheter (liste og enkeltsaker), Kontakt
-- **Redigerbart:** overskrifter, ingresser, brødtekst, bilder (med alt-tekst), treningstider, kontaktinfo og nyheter
+- **Sider:** Forside, Om klubben, Lag, Treningstider (banedagboken bygd inn), Bli med, Nyheter (liste og enkeltsaker), Kontakt
+- **Redigerbart:** overskrifter, ingresser, brødtekst, bilder (med alt-tekst), lag med kontaktpersoner, lenke til banedagboken, kontaktinfo og nyheter
 - **Låst:** meny, rekkefølge på seksjoner, farger og layout. Redaktører fyller bare ut faste felt, så de kan ikke ødelegge designet.
 - **Universell utforming:** fargene oppfyller WCAG 2.1 AA, med «hopp til innhold»-lenke, synlig fokus,
   tastaturstyrt meny, tabeller med overskrifter og påkrevd alt-tekst-felt for bilder. Siden respekterer
@@ -128,9 +128,21 @@ fylles inn eller kontrolleres i Tina før siden lanseres:
 - Kontaktinfo under **Klubbinfo og kontakt**: e-post, telefon, adresse, organisasjonsnummer og lenker til
   sosiale medier. Det som står der nå, er eksempler.
 - E-post og telefon til interimsstyret under **Kontakt** (feltene er tomme og vises ikke før de fylles ut)
-- Trenere, kontaktpersoner og treningstider for J13, J15, J17 og kvinner senior
+- Kontaktpersoner for J13, J15, J17 og kvinner senior (under **Lag**)
+- Adressen til banedagboken under **Treningstider**, hvis den ikke er `https://tmaamodt.github.io/banedagbok/`
 - Lenke til påmeldings- eller interesseskjema under **Bli med** (tom lenke går til kontaktsiden)
 - Datoene på de to nyhetene
+
+## Treningstider og banedagboken
+
+Treningstidene vedlikeholdes i banedagboken (mappa `banedagbok/` i samme repo), ikke i Tina. Siden
+`/treningstider` viser banedagboken innebygd (iframe) og har alltid en vanlig lenke i tillegg. GitHub Pages
+tillater innbygging. Hvis banedagboken flyttes til et sted som ikke tillater det, slår du av
+**«Vis banedagboken direkte på siden»** i Tina, så står bare informasjonen og knappen igjen.
+Innlogging i banedagboken (Google/Facebook) virker ikke inne i en innebygd ramme. Trenere og admin
+bruker knappen for å åpne den i eget vindu.
+
+Den gamle adressen `/lag-og-treningstider` sender videre til `/lag`.
 
 ## Vanlige endringer for utviklere
 

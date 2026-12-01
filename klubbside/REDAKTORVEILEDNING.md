@@ -29,7 +29,8 @@ Vil du til en annen side, bruker du menyen på nettsiden til høyre som vanlig. 
 | --- | --- |
 | **Forside** | Toppfeltet (overskrift, ingress, bilde, knappetekster), «Om oss kort», tre grunner til å bli med, overskriften over nyhetene og oppfordringen nederst |
 | **Om klubben** | Overskrift, ingress, bilde, brødtekst og verdier |
-| **Lag og treningstider** | Lagene: navn, alder, beskrivelse, trenere, kontakt, bilde og treningstider |
+| **Lag** | Lagene: navn, klasse, beskrivelse, bilde og kontaktpersoner |
+| **Treningstider** | Overskrift, ingress, informasjon, adressen til banedagboken og om den skal vises på siden |
 | **Bli med** | Overskrift, ingress, stegene, påmeldingsknappen, praktisk informasjon og spørsmål og svar |
 | **Nyheter** | Alle nyhetssakene |
 | **Nyheter – forsiden av nyhetene** | Overskrift og ingress på nyhetssiden |
@@ -38,15 +39,20 @@ Vil du til en annen side, bruker du menyen på nettsiden til høyre som vanlig. 
 
 Menyen, fargene og rekkefølgen på seksjonene er låst, så designet holder seg likt.
 
+## Lag og kontaktpersoner
+
+1. Gå til **Lag** og klikk på laget du vil endre.
+2. Under **Kontaktpersoner** legger du til trenere og lagledere med **+**: navn, rolle, e-post og telefon.
+   E-post og telefon vises bare hvis de er fylt ut.
+3. **Nytt lag:** klikk **+** ved **Lag**. Du kan dra lagene opp og ned for å endre rekkefølgen.
+
 ## Treningstider
 
-1. Gå til **Lag og treningstider** og klikk på tabellen til laget.
-2. Under **Treningstider** kan du:
-   - endre en tid ved å klikke på den
-   - legge til en ny med **+**
-   - slette en med søppelbøtta (vises når du holder over raden)
-3. Velg **dag** fra lista. Skriv **tid** som `17:30`. Tidene sorteres automatisk fra mandag til søndag.
-4. **Nytt lag:** klikk **+** ved **Lag**. Du kan dra lagene opp og ned for å endre rekkefølgen.
+Treningstidene legges inn i **banedagboken**, ikke i Tina. Siden **Treningstider** viser banedagboken
+direkte, så endringer der synes på klubbsiden med en gang.
+
+I Tina kan du endre teksten på siden og adressen til banedagboken. Vises ikke banedagboken riktig, slår du
+av **«Vis banedagboken direkte på siden»**. Da står bare teksten og knappen til banedagboken igjen.
 
 ## Skriv en nyhet
 

@@ -17,6 +17,9 @@ export const hentOmKlubben = () =>
 export const hentLag = () =>
 	requestWithMetadata(client.queries.lag({ relativePath: 'lag.json' }), { priority: 'primary' });
 
+export const hentTreningstider = () =>
+	requestWithMetadata(client.queries.treningstider({ relativePath: 'treningstider.json' }), { priority: 'primary' });
+
 export const hentBliMed = () =>
 	requestWithMetadata(client.queries.bliMed({ relativePath: 'bli-med.md' }), { priority: 'primary' });
 
@@ -41,6 +44,7 @@ export type Innstillinger = Awaited<ReturnType<typeof hentInnstillinger>>['data'
 export type Forside = Awaited<ReturnType<typeof hentForside>>['data']['forside'];
 export type OmKlubben = Awaited<ReturnType<typeof hentOmKlubben>>['data']['omKlubben'];
 export type Lag = Awaited<ReturnType<typeof hentLag>>['data']['lag'];
+export type Treningstider = Awaited<ReturnType<typeof hentTreningstider>>['data']['treningstider'];
 export type BliMed = Awaited<ReturnType<typeof hentBliMed>>['data']['bliMed'];
 export type Nyhetsside = Awaited<ReturnType<typeof hentNyhetsside>>['data']['nyhetsside'];
 export type Kontakt = Awaited<ReturnType<typeof hentKontakt>>['data']['kontakt'];

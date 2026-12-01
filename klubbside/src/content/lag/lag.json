@@ -1,49 +1,41 @@
 {
-  "seoTittel": "Lag og treningstider",
+  "seoTittel": "Lag",
   "seoBeskrivelse": "",
-  "overskrift": "Lag og treningstider",
-  "ingress": "I debutsesongen stiller klubben med fire lag: J13, J15, J17 og kvinner senior. Treningstider og trenere kommer – følg med her og under Nyheter.",
+  "overskrift": "Lagene våre",
+  "ingress": "I debutsesongen stiller klubben med fire lag: J13, J15, J17 og kvinner senior. Her finner du kontaktpersonene for hvert lag.",
   "lag": [
     {
       "navn": "Jenter 13",
       "alder": "J13",
       "beskrivelse": "Laget for de yngste i debutsesongen. Er du ny i fotball eller har spilt før? Uansett er du velkommen.",
-      "trenere": "",
-      "kontakt": "",
       "bilde": "",
       "bildeAlt": "",
-      "treninger": []
+      "kontaktpersoner": []
     },
     {
       "navn": "Jenter 15",
       "alder": "J15",
       "beskrivelse": "For jenter i 15-årsklassen som vil spille, utvikle seg og ha det gøy sammen.",
-      "trenere": "",
-      "kontakt": "",
       "bilde": "",
       "bildeAlt": "",
-      "treninger": []
+      "kontaktpersoner": []
     },
     {
       "navn": "Jenter 17",
       "alder": "J17",
       "beskrivelse": "For jenter i 17-årsklassen – både deg som har spilt lenge og deg som vil gjøre comeback.",
-      "trenere": "",
-      "kontakt": "",
       "bilde": "",
       "bildeAlt": "",
-      "treninger": []
+      "kontaktpersoner": []
     },
     {
       "navn": "Kvinner senior",
       "alder": "Senior",
       "beskrivelse": "Seniorlaget for kvinner. Har du lagt opp? Dette er sjansen til å finne fram fotballskoene igjen.",
-      "trenere": "",
-      "kontakt": "",
       "bilde": "",
       "bildeAlt": "",
-      "treninger": []
+      "kontaktpersoner": []
     }
   ],
-  "merknad": "Vi jobber med å få på plass trenere og treningstider for alle lagene. Vil du være trener eller lagleder? Ta kontakt med oss!"
+  "merknad": "Vi jobber med å få på plass trenere og lagledere til alle lagene. Vil du bidra? Ta kontakt med oss!"
 }

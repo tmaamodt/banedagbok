@@ -25,6 +25,7 @@ export default defineConfig({
 	output: 'static',
 	adapter: await getAdapter(),
 	trailingSlash: 'ignore',
+	redirects: { '/lag-og-treningstider': '/lag' },
 	integrations: [sitemap({ filter: (page) => !page.includes('/admin') }), tina()],
 	build: { inlineStylesheets: 'always' },
 	vite: {

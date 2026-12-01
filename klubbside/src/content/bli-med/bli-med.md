@@ -29,8 +29,8 @@ faq:
       senior.
   - sporsmal: Når starter treningene?
     svar: >-
-      Vi jobber med å få på plass trenere og treningstider. Følg med under Lag
-      og treningstider og Nyheter.
+      Vi jobber med å få på plass trenere og treningstider. Følg med på siden
+      Treningstider og under Nyheter.
   - sporsmal: Jeg har lagt opp. Kan jeg gjøre comeback?
     svar: Ja, absolutt! Mange har allerede sagt at de finner fram fotballskoene igjen.
   - sporsmal: Må jeg spille for å være med?

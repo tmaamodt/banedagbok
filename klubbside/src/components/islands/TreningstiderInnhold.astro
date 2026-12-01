@@ -1,0 +1,75 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import { sanitizeHref } from '@tinacms/astro/sanitize';
+import type { Treningstider } from '../../lib/data';
+import Sidetopp from '../Sidetopp.astro';
+import RikTekst from '../RikTekst.astro';
+
+interface Props {
+	side?: Treningstider | null;
+}
+const { side } = Astro.props;
+const lenke = side?.banedagbokLenke ? sanitizeHref(side.banedagbokLenke) : '';
+const gyldig = /^https?:\/\//.test(lenke);
+---
+
+{
+	side && (
+		<>
+			<Sidetopp
+				overskrift={side.overskrift}
+				ingress={side.ingress}
+				overskriftFelt={tinaField(side, 'overskrift')}
+				ingressFelt={tinaField(side, 'ingress')}
+			>
+				{gyldig && (
+					<div class="knapper">
+						<a href={lenke} class="knapp knapp--primar" data-tina-field={tinaField(side, 'lenkeTekst')}>
+							{side.lenkeTekst || 'Åpne banedagboken'}
+						</a>
+					</div>
+				)}
+			</Sidetopp>
+
+			<section class="seksjon">
+				<div class="beholder">
+					<RikTekst innhold={side.tekst} tinaFelt={tinaField(side, 'tekst')} />
+
+					{gyldig && side.visInnebygd && (
+						<figure class="banedagbok" data-tina-field={tinaField(side, 'visInnebygd')}>
+							<iframe
+								src={lenke}
+								title="Banedagboken: treningstider og kamper på banene"
+								loading="lazy"
+								referrerpolicy="strict-origin-when-cross-origin"
+							/>
+							<figcaption>
+								Ser du ikke banedagboken, eller er den vanskelig å bruke her?{' '}
+								<a href={lenke} data-tina-field={tinaField(side, 'banedagbokLenke')}>Åpne den i et eget vindu</a>.
+							</figcaption>
+						</figure>
+					)}
+				</div>
+			</section>
+		</>
+	)
+}
+
+<style>
+	.banedagbok {
+		margin: 2.5rem 0 0;
+	}
+	.banedagbok iframe {
+		display: block;
+		width: 100%;
+		height: max(36rem, 80vh);
+		border: 3px solid var(--rosa);
+		border-radius: var(--radius);
+		background: #fff;
+		box-shadow: var(--skygge);
+	}
+	figcaption {
+		margin-top: 1rem;
+		color: var(--tekst-dempet);
+	}
+</style>

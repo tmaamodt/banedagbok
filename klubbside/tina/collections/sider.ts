@@ -85,7 +85,7 @@ export const Forside: Collection = {
 				{
 					type: 'string',
 					name: 'knapp2Tekst',
-					label: 'Tekst på knapp nr. 2 (går til «Lag og treningstider»)',
+					label: 'Tekst på knapp nr. 2 (går til «Lag»)',
 				},
 			],
 		},
@@ -167,15 +167,13 @@ export const OmKlubben: Collection = {
 	],
 };
 
-/* -------------------------- Lag og treningstider -------------------------- */
-const ukedager = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
-
+/* ---------------------------------- Lag ---------------------------------- */
 export const Lag: Collection = {
 	name: 'lag',
-	label: 'Lag og treningstider',
+	label: 'Lag',
 	path: 'src/content/lag',
 	format: 'json',
-	ui: { router: () => '/lag-og-treningstider', ...ingenNyeDokumenter },
+	ui: { router: () => '/lag', ...ingenNyeDokumenter },
 	fields: [
 		seoTittel,
 		seoBeskrivelse,
@@ -188,27 +186,25 @@ export const Lag: Collection = {
 			list: true,
 			ui: { itemProps: (item: { navn?: string }) => ({ label: item?.navn || 'Nytt lag' }) },
 			fields: [
-				{ type: 'string', name: 'navn', label: 'Lagnavn', required: true, description: 'F.eks. «Jenter 2016»' },
-				{ type: 'string', name: 'alder', label: 'Alder / årskull', description: 'F.eks. «9–10 år»' },
+				{ type: 'string', name: 'navn', label: 'Lagnavn', required: true, description: 'F.eks. «Jenter 13»' },
+				{ type: 'string', name: 'alder', label: 'Klasse / alder', description: 'F.eks. «J13» eller «Senior»' },
 				{ type: 'string', name: 'beskrivelse', label: 'Kort om laget', ui: { component: 'textarea' } },
-				{ type: 'string', name: 'trenere', label: 'Trenere', description: 'Navn, skilt med komma.' },
-				{ type: 'string', name: 'kontakt', label: 'Kontakt (e-post eller telefon)' },
 				...bildeFelt(),
 				{
 					type: 'object',
-					name: 'treninger',
-					label: 'Treningstider',
+					name: 'kontaktpersoner',
+					label: 'Kontaktpersoner',
 					list: true,
 					ui: {
-						itemProps: (item: { dag?: string; fra?: string; til?: string }) => ({
-							label: item?.dag ? `${item.dag} ${item.fra ?? ''}–${item.til ?? ''}` : 'Ny treningstid',
+						itemProps: (item: { navn?: string; rolle?: string }) => ({
+							label: item?.navn ? `${item.navn}${item.rolle ? ` (${item.rolle})` : ''}` : 'Ny kontaktperson',
 						}),
 					},
 					fields: [
-						{ type: 'string', name: 'dag', label: 'Dag', required: true, options: ukedager },
-						{ type: 'string', name: 'fra', label: 'Fra (tt:mm)', required: true, description: 'F.eks. 17:30' },
-						{ type: 'string', name: 'til', label: 'Til (tt:mm)', required: true, description: 'F.eks. 18:45' },
-						{ type: 'string', name: 'sted', label: 'Sted', description: 'F.eks. «Aursmoen kunstgress»' },
+						{ type: 'string', name: 'navn', label: 'Navn', required: true },
+						{ type: 'string', name: 'rolle', label: 'Rolle', description: 'F.eks. «Trener» eller «Lagleder»' },
+						{ type: 'string', name: 'epost', label: 'E-post' },
+						{ type: 'string', name: 'telefon', label: 'Telefon' },
 					],
 				},
 			],
@@ -217,9 +213,39 @@ export const Lag: Collection = {
 			type: 'string',
 			name: 'merknad',
 			label: 'Merknad under lagene',
-			description: 'F.eks. om ferier, vintertrening eller hvor man finner endringer.',
+			description: 'F.eks. at vi søker trenere, eller hvor man finner mer informasjon.',
 			ui: { component: 'textarea' },
 		},
+	],
+};
+
+/* ------------------------------ Treningstider ------------------------------ */
+export const Treningstider: Collection = {
+	name: 'treningstider',
+	label: 'Treningstider',
+	path: 'src/content/treningstider',
+	format: 'json',
+	ui: { router: () => '/treningstider', ...ingenNyeDokumenter },
+	fields: [
+		seoTittel,
+		seoBeskrivelse,
+		overskrift,
+		ingress,
+		{
+			type: 'string',
+			name: 'banedagbokLenke',
+			label: 'Adresse til banedagboken',
+			required: true,
+			description: 'Full adresse, f.eks. https://tmaamodt.github.io/banedagbok/',
+		},
+		{ type: 'string', name: 'lenkeTekst', label: 'Tekst på knappen til banedagboken' },
+		{
+			type: 'boolean',
+			name: 'visInnebygd',
+			label: 'Vis banedagboken direkte på siden',
+			description: 'Slå av hvis banedagboken ikke vises riktig. Da står bare informasjonen og knappen igjen.',
+		},
+		brodtekst('tekst', 'Informasjon'),
 	],
 };
 

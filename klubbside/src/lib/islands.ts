@@ -10,6 +10,7 @@ import Bunn from '../components/Bunn.astro';
 import ForsideInnhold from '../components/islands/ForsideInnhold.astro';
 import OmKlubbenInnhold from '../components/islands/OmKlubbenInnhold.astro';
 import LagInnhold from '../components/islands/LagInnhold.astro';
+import TreningstiderInnhold from '../components/islands/TreningstiderInnhold.astro';
 import BliMedInnhold from '../components/islands/BliMedInnhold.astro';
 import NyhetssideTopp from '../components/islands/NyhetssideTopp.astro';
 import KontaktInnhold from '../components/islands/KontaktInnhold.astro';
@@ -23,6 +24,7 @@ import {
 	hentNyhet,
 	hentNyhetsside,
 	hentOmKlubben,
+	hentTreningstider,
 	listNyheter,
 } from './data';
 
@@ -62,6 +64,12 @@ export const islands: IslandRegistry = {
 		component: LagInnhold,
 		wrapper: { tag: 'div' },
 		propsFromData: (data) => ({ side: d(data)?.lag }),
+	},
+	treningstider: {
+		fetch: () => hentTreningstider(),
+		component: TreningstiderInnhold,
+		wrapper: { tag: 'div' },
+		propsFromData: (data) => ({ side: d(data)?.treningstider }),
 	},
 	bliMed: {
 		fetch: () => hentBliMed(),

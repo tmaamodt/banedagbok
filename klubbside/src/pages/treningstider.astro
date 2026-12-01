@@ -1,0 +1,15 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Base from '../layouts/Base.astro';
+import TreningstiderInnhold from '../components/islands/TreningstiderInnhold.astro';
+import { hentTreningstider } from '../lib/data';
+import { islands } from '../lib/islands';
+
+const side = (await hentTreningstider()).data?.treningstider;
+---
+
+<Base tittel={side?.seoTittel} beskrivelse={side?.seoBeskrivelse}>
+	<TinaIsland name="treningstider" wrapper={islands.treningstider.wrapper} primary>
+		<TreningstiderInnhold side={side} />
+	</TinaIsland>
+</Base>

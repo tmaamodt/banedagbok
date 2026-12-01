@@ -1,6 +1,6 @@
 import { defineConfig } from 'tinacms';
 import { Nyheter } from './collections/nyheter';
-import { BliMed, Forside, Innstillinger, Kontakt, Lag, Nyhetsside, OmKlubben } from './collections/sider';
+import { BliMed, Forside, Innstillinger, Kontakt, Lag, Nyhetsside, OmKlubben, Treningstider } from './collections/sider';
 
 // Grenen Tina skal lese og lagre til. Netlify setter HEAD automatisk.
 const branch = process.env.TINA_BRANCH || process.env.HEAD || 'main';
@@ -21,6 +21,6 @@ export default defineConfig({
 		},
 	},
 	schema: {
-		collections: [Forside, OmKlubben, Lag, BliMed, Nyheter, Nyhetsside, Kontakt, Innstillinger],
+		collections: [Forside, OmKlubben, Lag, Treningstider, BliMed, Nyheter, Nyhetsside, Kontakt, Innstillinger],
 	},
 });

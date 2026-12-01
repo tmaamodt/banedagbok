@@ -2,7 +2,8 @@
 export const meny = [
 	{ tittel: 'Forside', lenke: '/' },
 	{ tittel: 'Om klubben', lenke: '/om-klubben' },
-	{ tittel: 'Lag og treningstider', lenke: '/lag-og-treningstider' },
+	{ tittel: 'Lag', lenke: '/lag' },
+	{ tittel: 'Treningstider', lenke: '/treningstider' },
 	{ tittel: 'Bli med', lenke: '/bli-med' },
 	{ tittel: 'Nyheter', lenke: '/nyheter' },
 	{ tittel: 'Kontakt', lenke: '/kontakt' },
