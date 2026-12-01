@@ -56,6 +56,9 @@ Menyen, fargene og rekkefølgen på seksjonene er låst, så designet holder seg
    - **Dato:** nyeste sak vises først, og de tre nyeste vises på forsiden.
    - **Ingress:** én til to setninger som vises i lista.
    - **Bilde** og **alt-tekst** (se under).
+   - **Hvordan bildet vises:** «Vis hele bildet» (standard) krymper bildet så alt synes, f.eks. en drakt
+     eller en logo. «Fyll rammen» fyller hele feltet og passer best til vanlige liggende bilder, men kan
+     kutte kantene.
    - **Tekst:** selve saken.
 3. Klikk **Save**. Saken er ute etter 1–2 minutter.
 

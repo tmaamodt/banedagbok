@@ -14,7 +14,15 @@ const Tittel = overskriftNiva;
 <article class="nyhetkort">
 	{
 		nyhet.bilde ? (
-			<Bilde src={nyhet.bilde} alt="" bredde={720} hoyde={450} forhold="16 / 10" class="nyhetkort__bilde" />
+			<Bilde
+				src={nyhet.bilde}
+				alt=""
+				bredde={720}
+				hoyde={450}
+				forhold="16 / 10"
+				tilpass={nyhet.bildeVisning === 'fyll' ? 'fyll' : 'hele'}
+				class="nyhetkort__bilde"
+			/>
 		) : (
 			<div class="nyhetkort__bilde nyhetkort__bilde--tom" aria-hidden="true" />
 		)

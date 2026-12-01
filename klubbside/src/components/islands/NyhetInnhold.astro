@@ -37,7 +37,8 @@ const { nyhet } = Astro.props;
 							alt={nyhet.bildeAlt}
 							bredde={1200}
 							hoyde={750}
-							forhold="16 / 10"
+							forhold={nyhet.bildeVisning === 'fyll' ? '16 / 10' : 'auto'}
+							tilpass={nyhet.bildeVisning === 'fyll' ? 'fyll' : 'hele'}
 							lat={false}
 							tinaFelt={tinaField(nyhet, 'bilde')}
 						/>

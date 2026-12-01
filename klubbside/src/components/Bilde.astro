@@ -12,14 +12,32 @@ interface Props {
 	lat?: boolean;
 	class?: string;
 	tinaFelt?: string;
+	/** Fast format på rammen, f.eks. '16 / 10'. 'auto' = bildets egen form. */
 	forhold?: string;
+	/** 'fyll' fyller rammen (kan beskjære), 'hele' krymper så hele bildet synes. */
+	tilpass?: 'fyll' | 'hele';
 }
-const { src, alt, bredde = 1200, hoyde = 800, lat = true, class: klasse, tinaFelt, forhold = '3 / 2' } = Astro.props;
+const {
+	src,
+	alt,
+	bredde = 1200,
+	hoyde = 800,
+	lat = true,
+	class: klasse,
+	tinaFelt,
+	forhold = '3 / 2',
+	tilpass = 'fyll',
+} = Astro.props;
+const naturlig = forhold === 'auto';
 ---
 
 {
 	src && (
-		<div class:list={['bilde-ramme', klasse]} style={`aspect-ratio: ${forhold}`} data-tina-field={tinaFelt}>
+		<div
+			class:list={['bilde-ramme', { 'bilde-ramme--hele': tilpass === 'hele', 'bilde-ramme--naturlig': naturlig }, klasse]}
+			style={naturlig ? undefined : `aspect-ratio: ${forhold}`}
+			data-tina-field={tinaFelt}
+		>
 			<img
 				src={sanitizeImageSrc(src)}
 				alt={alt ?? ''}

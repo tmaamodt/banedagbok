@@ -5,6 +5,7 @@ ingress: >-
   Mørkeblå og rosa, med klubblogoen på brystet. Drakten ble presentert på
   informasjonsmøtet – og den vant avstemningen klart.
 bilde: /bilder/drakt.jpg
+bildeVisning: hele
 bildeAlt: >-
   Mørkeblå drakt med rosa krage, rosa ermekanter og rosa striper på skuldrene.
   Mørkeblå shorts med rosa striper på sidene. Klubblogoen er på trøya og shortsen.

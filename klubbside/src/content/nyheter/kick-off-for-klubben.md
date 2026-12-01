@@ -5,6 +5,7 @@ ingress: >-
   Planene er klare, og entusiasmen er på plass. Folk strømmet på da den nye
   klubben ble presentert i Kulturarena Aurskog-Høland.
 bilde: /bilder/logo.png
+bildeVisning: hele
 bildeAlt: Klubbens logo med teksten Aurskog-Høland Jentefotball.
 ---
 

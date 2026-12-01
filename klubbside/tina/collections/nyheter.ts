@@ -6,7 +6,7 @@ export const Nyheter: Collection = {
 	label: 'Nyheter',
 	path: 'src/content/nyheter',
 	format: 'md',
-	defaultItem: () => ({ dato: new Date().toISOString() }),
+	defaultItem: () => ({ dato: new Date().toISOString(), bildeVisning: 'hele' }),
 	ui: {
 		router: ({ document }) => `/nyheter/${document._sys.filename}`,
 		filename: {
@@ -35,6 +35,18 @@ export const Nyheter: Collection = {
 			ui: { component: 'textarea' },
 		},
 		...bildeFelt(),
+		{
+			type: 'string',
+			name: 'bildeVisning',
+			label: 'Hvordan bildet vises',
+			description:
+				'«Vis hele bildet» krymper bildet så alt synes. «Fyll rammen» fyller hele feltet, men kan kutte kantene.',
+			options: [
+				{ value: 'hele', label: 'Vis hele bildet (krymp)' },
+				{ value: 'fyll', label: 'Fyll rammen (beskjær)' },
+			],
+			ui: { component: 'radio-group', direction: 'horizontal' } as never,
+		},
 		brodtekst('body', 'Tekst', true),
 	],
 };
