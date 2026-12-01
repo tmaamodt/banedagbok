@@ -33,11 +33,18 @@ const id = (navn: string) =>
 				ingressFelt={tinaField(side, 'ingress')}
 			>
 				{alleLag.length > 1 && (
-					<nav class="hopp" aria-label="Hopp til lag">
+					<nav class="hopp" aria-label="Velg lag">
 						<ul>
+							<li>
+								<a href="#lagliste" data-lagfilter="alle" aria-current="true">
+									Alle lag
+								</a>
+							</li>
 							{alleLag.map((l) => (
 								<li>
-									<a href={`#${id(l.navn)}`}>{l.navn}</a>
+									<a href={`#${id(l.navn)}`} data-lagfilter={id(l.navn)}>
+										{l.navn}
+									</a>
 								</li>
 							))}
 						</ul>
@@ -47,7 +54,8 @@ const id = (navn: string) =>
 
 			<section class="seksjon">
 				<div class="beholder">
-					<ul class="lagliste" data-tina-field={tinaField(side, 'lag')}>
+					<p class="sr-only" aria-live="polite" data-lagstatus></p>
+					<ul class="lagliste" id="lagliste" data-tina-field={tinaField(side, 'lag')}>
 						{alleLag.map((l) => {
 							const personer = (l.kontaktpersoner ?? []).filter((p) => p !== null);
 							return (
@@ -127,6 +135,43 @@ const id = (navn: string) =>
 	)
 }
 
+<script is:inline>
+	// Lagfilter: viser bare valgt lag. Uten JavaScript fungerer knappene som vanlige snarveier.
+	if (!window.__lagfilterKoblet) {
+		window.__lagfilterKoblet = true;
+		const velg = (valgt, oppdaterAdresse) => {
+			const lenker = document.querySelectorAll('[data-lagfilter]');
+			if (!lenker.length) return;
+			let navn = '';
+			lenker.forEach((a) => {
+				const aktiv = a.dataset.lagfilter === valgt;
+				if (aktiv) a.setAttribute('aria-current', 'true');
+				else a.removeAttribute('aria-current');
+				if (aktiv) navn = a.textContent.trim();
+			});
+			document.querySelectorAll('.lagliste > .lag').forEach((li) => {
+				li.hidden = valgt !== 'alle' && li.id !== valgt;
+			});
+			const status = document.querySelector('[data-lagstatus]');
+			if (status) status.textContent = valgt === 'alle' ? 'Viser alle lag' : `Viser ${navn}`;
+			if (oppdaterAdresse) history.replaceState(null, '', valgt === 'alle' ? location.pathname : `#${valgt}`);
+		};
+		document.addEventListener('click', (e) => {
+			const a = e.target.closest('[data-lagfilter]');
+			if (!a) return;
+			e.preventDefault();
+			velg(a.dataset.lagfilter, true);
+		});
+		const fraAdresse = () => {
+			const h = decodeURIComponent(location.hash.slice(1));
+			if (h && document.querySelector(`[data-lagfilter="${CSS.escape(h)}"]`)) velg(h, false);
+		};
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fraAdresse);
+		else fraAdresse();
+		window.addEventListener('hashchange', fraAdresse);
+	}
+</script>
+
 <style>
 	.hopp ul {
 		list-style: none;
@@ -150,6 +195,11 @@ const id = (navn: string) =>
 	.hopp a:hover {
 		background: var(--rosa-mork);
 		text-decoration: underline;
+	}
+	.hopp a[aria-current='true'] {
+		background: var(--rosa);
+		color: var(--paa-rosa);
+		border-color: var(--rosa);
 	}
 
 	.lagliste {
